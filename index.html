@@ -3,12 +3,12 @@
 
 .formula-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.formula{min-width:0;display:block}.formula .sequence{gap:4px;margin:9px 0 2px}.formula .num{font-size:12px;padding:4px 6px;line-height:1.4}.formula .formula-top{display:flex;align-items:center;justify-content:space-between;gap:6px}.formula .formula-top small{font-size:12px;font-weight:700}.formula .formula-top strong{font-size:17px}.focus-sequence{margin-top:12px;border:1px solid var(--line);border-radius:11px;padding:10px}.focus-sequence .sequence{margin:7px 0}.focus-sequence p{margin:4px 0}.formula-grid .formula .num{background:#edf0ed}.formula-grid .formula .num.active{background:#d1ebdb;color:#0d644d}.formula-grid .formula .num.last{background:#15735d;color:white}@media(max-width:660px){.formula-grid{grid-template-columns:1fr}.formula .num{font-size:13px;padding:5px 7px}} 
 [hidden]{display:none!important}.soccer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.soccer-outcome{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.soccer-outcome>div{padding:9px;background:#fff;border:1px solid var(--line);border-radius:9px;min-width:0}.soccer-outcome strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(15px,3vw,22px)}.formula small.pending{color:#9b5122;font-weight:750}.soccer-result button{min-width:120px}.soccer-status{font-weight:650;color:var(--green)}@media(max-width:350px){.soccer-outcome{grid-template-columns:1fr}} .history-summary{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}.history-summary span{background:#edf0ed;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700}.history-summary .pending{color:#875317;background:#fff2dc}.history-state{font-weight:700}.history-state.pending{color:#875317}.history-state.empty{color:var(--muted)}.history-state.neutral{color:var(--muted)}.history-overview th,.history-overview td{padding:8px 7px}.history-overview tr:nth-child(even){background:#f7f9f7}.history-overview td:first-child{font-weight:750;font-variant-numeric:tabular-nums}.history-details{margin-top:18px}.history-details summary{padding-bottom:9px} .use-list{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}.use-chip{padding:8px 10px;min-width:42px;border:1px solid #a9d4c1;background:#e2f2e9;color:#125c49}.use-chip.busy{background:#fff2dc;border-color:#dfb778;color:#875317}.use-chip.chosen{outline:2px solid var(--ink);outline-offset:1px}.formula.busy{border-color:#d5a65c}.use-status{font-weight:700;padding:8px 10px;border-radius:8px;background:#e2f2e9;color:#125c49}.use-status.busy{background:#fff2dc;color:#875317}</style></head><body><main>
-<header><h1>Labouchere Fibonacci 58</h1><p>30 fórmulas · Sin redistribución · Ganancia parcial · Mín. 1 superior · Neto real · Control en uso</p><div class="summary"><div class="metric"><label>Saldo compartido</label><strong id="balance">$1,035.00</strong></div><div class="metric"><label>Ganancia neta</label><strong id="profit">$0.00</strong></div><div class="metric"><label>Resultados</label><strong id="count">0</strong></div></div></header>
+<header><h1>Labouchere Fibonacci 58</h1><p>30 fórmulas · Sin redistribución · Ganancia parcial · Mín. 1 superior · Neto real · Control en uso sin retención</p><div class="summary"><div class="metric"><label>Saldo compartido</label><strong id="balance">$1,035.00</strong></div><div class="metric"><label>Ganancia neta</label><strong id="profit">$0.00</strong></div><div class="metric"><label>Resultados</label><strong id="count">0</strong></div></div></header>
 <section class="panel" aria-label="Control de fórmulas"><h2>Control de fórmulas</h2><p id="useSummary" class="tiny" aria-live="polite"></p><h3 id="freeTitle">Disponibles</h3><div class="use-list" id="freeList"></div><h3 id="busyTitle">En uso</h3><div class="use-list" id="busyList"></div><p id="useFunds" class="tiny muted"></p></section>
 <div id="storageAlert" class="notice" hidden>El navegador no permite guardar automáticamente. Exporta el respaldo antes de cerrar.</div>
 <div class="grid"><section class="panel"><h2>Registrar resultado</h2><div class="fields"><label>Fórmula<select id="selected"></select></label><label>Modo<select id="mode"><option value="single">Individual</option><option value="soccer">Fútbol · empate + no favorito</option></select></label></div><label id="singleOddsLabel" style="margin-top:10px">Cuota americana<input id="odds" type="number" value="-110" step="1" inputmode="numeric"></label>
 <div class="focus-sequence"><h3 id="focusTitle">Fórmula 01 · Números actuales</h3><div class="sequence" id="focusSequence"><span class="num active">1</span><span class="num">1</span><span class="num">2</span><span class="num">3</span><span class="num">5</span><span class="num">4</span><span class="num">1</span><span class="num">1</span><span class="num">2</span><span class="num">3</span><span class="num">5</span><span class="num">7</span><span class="num">1</span><span class="num">1</span><span class="num">2</span><span class="num">3</span><span class="num">5</span><span class="num last">11</span></div><p id="focusEquation" class="tiny"><strong>1 + 11 = $12.00</strong></p></div><div id="calc" class="output"><div class="triplet"><div><small>Base de fórmula</small><strong id="goal">$12.00</strong></div><div><small>Importe arriesgado</small><strong id="stake">$14.01</strong></div><div><small>Beneficio neto</small><strong id="winValue">$12.74</strong></div></div><label style="margin-top:12px">Importe real ($), opcional<input id="actualStake" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Automático"></label><label style="margin-top:12px">Ganancia neta real ($), opcional · solo Ganada<input id="actualNet" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Calculada según cuota"></label><p class="tiny muted">Si conoces el beneficio neto real (sin incluir la apuesta devuelta), introdúcelo aquí. Este valor reemplaza la ganancia calculada.</p><p class="tiny muted">En automático, los centavos identifican la fórmula (.01 a .30). Se ajusta hacia arriba si hace falta para no reducir el objetivo calculado. Si el importe real es distinto, escríbelo aquí.</p><p id="calcNote" class="warning"></p></div>
-<div id="singleBooking"><p id="singleUseStatus" class="use-status" role="status"></p><div class="actions"><button class="primary" id="lockSingle">Marcar en uso</button><button class="ghost" id="cancelSingle" hidden>Liberar sin resultado</button></div><p class="tiny muted">Guarda la cuota y el importe cuando ya hayas realizado la apuesta. La fórmula se libera al registrar Ganada, Perdida o Nula.</p></div><div class="actions" id="singleActions"><button class="primary" id="win">Ganada</button><button class="loss" id="loss">Perdida</button><button id="push" class="ghost">Nula</button></div>
+<div id="singleBooking"><p id="singleUseStatus" class="use-status" role="status"></p><div class="actions"><button class="primary" id="lockSingle">Marcar en uso</button><button class="ghost" id="cancelSingle" hidden>Liberar sin resultado</button></div><p class="tiny muted">Guarda la cuota y el importe de una apuesta ya realizada. Marcar en uso no retiene el saldo; el importe se muestra como pendiente y solo se contabiliza al registrar el resultado. La fórmula se libera al registrar Ganada, Perdida o Nula.</p></div><div class="actions" id="singleActions"><button class="primary" id="win">Ganada</button><button class="loss" id="loss">Perdida</button><button id="push" class="ghost">Nula</button></div>
 <div id="soccer" hidden class="output">
 <h3>Empate + no favorito</h3><p class="tiny muted">Objetivo neto según la secuencia. Las dos cantidades automáticas terminan en los centavos de la fórmula. Se busca el menor total que cumple el objetivo en ambos resultados.</p>
 <div class="soccer-grid">
@@ -17,10 +17,10 @@
 </div>
 <div class="soccer-outcome"><div><small>Objetivo neto</small><strong id="soccerGoal">—</strong></div><div><small>Apostar al empate</small><strong id="drawStake">—</strong></div><div><small>Apostar al no favorito</small><strong id="dogStake">—</strong></div></div>
 <div class="soccer-outcome"><div><small>Si empatan</small><strong id="drawNet">—</strong></div><div><small>Si gana no favorito</small><strong id="dogNet">—</strong></div><div><small>Si gana favorito</small><strong id="favNet" class="negative">—</strong></div></div>
-<p class="tiny"><strong>Total arriesgado: <span id="soccerTotal">—</span></strong> · Disponible: <span id="soccerAvailable">—</span></p>
+<p class="tiny"><strong>Total arriesgado: <span id="soccerTotal">—</span></strong> · Saldo registrado: <span id="soccerAvailable">—</span></p>
 <details id="soccerManual"><summary>Importes reales (opcional)</summary><div class="soccer-grid"><label>Empate ($)<input id="drawActual" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="Automático"></label><label>No favorito ($)<input id="dogActual" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="Automático"></label></div><p class="tiny muted">Si ya registraste cantidades distintas en la casa, introduce las dos cantidades exactas.</p></details>
 <p id="soccerNote" class="warning" role="status"></p><p id="soccerPendingStatus" class="soccer-status tiny" hidden>Cuotas e importes guardados. Selecciona el resultado final.</p>
-<div class="actions"><button class="primary" id="lockSoccer">Guardar operación (2 apuestas)</button><button class="ghost" id="cancelSoccer" hidden>Quitar reserva</button></div>
+<div class="actions"><button class="primary" id="lockSoccer">Guardar operación (2 apuestas)</button><button class="ghost" id="cancelSoccer" hidden>Quitar de en uso</button></div>
 <div class="actions soccer-result" id="soccerResults" hidden><button class="primary" id="wonDraw">Empataron</button><button class="primary" id="wonDog">Ganó no favorito</button><button class="loss" id="wonFav">Ganó favorito</button><button class="ghost" id="voidSoccer">Ambas nulas</button></div>
 <p class="tiny muted">Solo registro manual. Si gana el favorito, se pierde el total de las dos apuestas.</p>
 </div><label class="check" style="margin-top:12px"><input id="advance" type="checkbox" checked> Pasar a la siguiente fórmula</label><div class="actions"><button id="undo" class="ghost">Deshacer último</button></div><p id="message" role="status" aria-live="polite" class="tiny"></p></section>
@@ -108,7 +108,8 @@ function pending(s,i){return s.soccerPending?.[i]||null}
 function singlePending(s,i){return s.singlePending?.[i]||null}
 function inUse(s,i){return !!(pending(s,i)||singlePending(s,i))}
 function reserved(s){return Object.values(s.soccerPending||{}).reduce((sum,x)=>sum+x.total,0)+Object.values(s.singlePending||{}).reduce((sum,x)=>sum+x.stake,0)}
-function available(s){return s.bank-reserved(s)}
+// Los fondos pendientes son informativos: no se deducen hasta registrar el resultado.
+function available(s){return s.bank}
 function validPending(s){
  if(s.soccerPending!==undefined&&(!s.soccerPending||typeof s.soccerPending!=='object'||Array.isArray(s.soccerPending)))return false;
  for(const [k,x] of Object.entries(s.soccerPending||{})){
@@ -118,12 +119,12 @@ function validPending(s){
  }
  if(s.singlePending!==undefined&&(!s.singlePending||typeof s.singlePending!=='object'||Array.isArray(s.singlePending)))return false;
  for(const [k,x] of Object.entries(s.singlePending||{})){if(!/^(0|[1-9][0-9]*)$/.test(k)||Number(k)>=s.f.length||pending(s,Number(k))||!x||!validOdds(x.q)||![x.stake,x.goal].every(v=>Number.isSafeInteger(v)&&v>0)||!Number.isSafeInteger(x.win)||x.win<0||typeof x.reset!=='boolean')return false;const expected=stakes(x.goal,x.q,Number(k),x.stake);if(expected.win!==x.win)return false;}
- return Number.isSafeInteger(reserved(s))&&reserved(s)<=s.bank;
+ return Number.isSafeInteger(reserved(s));
 }
 function settleSoccer(s,i,result){
  const x=pending(s,i);if(!x||!['draw','dog','fav','void'].includes(result))return null;
  const net=result==='draw'?x.drawNet:result==='dog'?x.dogNet:result==='fav'?-x.total:0;
- if(s.bank+net<0||!Number.isSafeInteger(s.bank+net))return null;
+ if(!Number.isSafeInteger(s.bank+net))return null;
  // Una sola actualización de la fórmula por el resultado neto real.
  let reset=false;
  const goal=x.reset?base(fresh()):base(s.f[i]),partial=net>0&&net<goal;
@@ -131,11 +132,11 @@ function settleSoccer(s,i,result){
  delete s.soccerPending[i];
  return {net,stake:x.total,reset,kind:'soccer',q:x.qa,q2:x.qb,drawStake:x.a,dogStake:x.b,goal,result,partial,remaining:partial?goal-net:null};
 }
-function applyQuote(s,i,x,result,actualNet=null){const f=s.f[i];if(x.blocked||s.bank<x.stake)return null;
+function applyQuote(s,i,x,result,actualNet=null){const f=s.f[i],closing=!!singlePending(s,i);if(x.blocked||(!closing&&s.bank<x.stake))return null;
 if(result==='push')return {net:0,stake:x.stake,reset:false};
-let net=result==='win'?(actualNet??x.win):-x.stake,partial=result==='win'&&net<x.goal;if(!Number.isSafeInteger(s.bank+net)||s.bank+net<0)return null;s.bank+=net;let completed=update(f,{...x,win:net},result);return {net,stake:x.stake,reset:x.reset||completed,goal:x.goal,partial,remaining:partial?x.goal-net:null,netOverride:result==='win'&&actualNet!==null}}
+let net=result==='win'?(actualNet??x.win):-x.stake,partial=result==='win'&&net<x.goal;if(!Number.isSafeInteger(s.bank+net)||(!closing&&s.bank+net<0))return null;s.bank+=net;let completed=update(f,{...x,win:net},result);return {net,stake:x.stake,reset:x.reset||completed,goal:x.goal,partial,remaining:partial?x.goal-net:null,netOverride:result==='win'&&actualNet!==null}}
 function apply(s,i,q,result,manual=null,actualNet=null){return applyQuote(s,i,quote(s.f[i],q,s.cap,i,manual),result,actualNet)}
-function validate(s){return s&&s.version===1&&Number.isSafeInteger(s.initial)&&s.initial>0&&Number.isSafeInteger(s.bank)&&s.bank>=0&&Number.isSafeInteger(s.cap)&&s.cap>0&&Array.isArray(s.f)&&(s.f.length===LEGACY_COUNT||s.f.length===FORMULA_COUNT)&&s.f.every(f=>Array.isArray(f.a)&&f.a.length>=1&&f.a.every(v=>Number.isSafeInteger(v)&&v>0)&&Number.isInteger(f.n)&&f.n>=0)&&Array.isArray(s.history)&&Number.isInteger(s.selected)&&s.selected>=0&&s.selected<s.f.length&&validOdds(s.odds)&&validPending(s)}
+function validate(s){return s&&s.version===1&&Number.isSafeInteger(s.initial)&&s.initial>0&&Number.isSafeInteger(s.bank)&&Number.isSafeInteger(s.cap)&&s.cap>0&&Array.isArray(s.f)&&(s.f.length===LEGACY_COUNT||s.f.length===FORMULA_COUNT)&&s.f.every(f=>Array.isArray(f.a)&&f.a.length>=1&&f.a.every(v=>Number.isSafeInteger(v)&&v>0)&&Number.isInteger(f.n)&&f.n>=0)&&Array.isArray(s.history)&&Number.isInteger(s.selected)&&s.selected>=0&&s.selected<s.f.length&&validOdds(s.odds)&&validPending(s)}
 function expand(s){if(!validate(s))throw Error('Registro inválido');while(s.f.length<FORMULA_COUNT)s.f.push(fresh());for(const f of s.f)f.n=Math.max(1,f.n);return s}
 let state=create(), undoStack=[];
 // Se conserva la clave anterior intacta para proteger el respaldo si un iPhone aún abre una versión antigua.
@@ -168,7 +169,7 @@ function currentSoccer(){
  const notes=[];
  if(q.reset)notes.push('Se usa la secuencia inicial porque el objetivo anterior supera el tope combinado. Se reinicia al resolver un resultado no nulo.');
  if(q.total>state.cap)notes.push('El total supera el tope.');
- if(q.total>available(state))notes.push('Saldo disponible insuficiente.');
+ if(q.total>available(state))notes.push('Saldo registrado insuficiente para este importe.');else if(reserved(state)+q.total>state.bank)notes.push('Atención: si añades esta operación, el importe pendiente total superará el saldo registrado. Verifica los fondos reales.');
  if(q.manual&&(q.a%100!==i+1||q.b%100!==i+1))notes.push('Los importes reales no terminan en los centavos de esta fórmula; se registran exactamente como fueron introducidos.');
  if(q.manual&&Math.min(q.drawNet,q.dogNet)<q.goal)notes.push('Uno de los resultados no alcanza el objetivo neto. Si el beneficio es parcial, solo se descontará el beneficio real; la diferencia seguirá pendiente.');
  return {x:q,note:notes.join(' ')};
@@ -197,14 +198,14 @@ function renderCalc(){
  let x=locked?{...locked,goal:locked.reset?base(fresh()):base(state.f[i]),win:realNet!==null&&!Number.isNaN(realNet)?realNet:locked.win,blocked:false}:quote(state.f[i],q,state.cap,i,manual,Number.isNaN(realNet)?null:realNet);
  $('goal').textContent=money(x.goal);$('stake').textContent=money(x.stake);$('winValue').textContent=money(x.win);
  const insufficient=!locked&&available(state)<x.stake,blocked=x.blocked||insufficient||!!pending(state,i);
- let notes=[];if(x.reset)notes.push('La secuencia se reinicia al registrar este resultado porque el importe automático superó el tope.');if(x.blocked)notes.push('El importe supera el tope.');if(insufficient)notes.push('Saldo disponible insuficiente.');if(x.win<x.goal)notes.push('Si ganas, solo se descontarán '+money(x.win)+'; quedan '+money(x.goal-x.win)+' pendientes de este objetivo.');if(locked)notes.push('Cuota e importe guardados. Puedes introducir la ganancia neta real al cerrar.');if(realNet!==null)notes.push(Number.isNaN(realNet)?'Introduce una ganancia neta real válida.':'Ganancia neta manual: '+money(realNet)+'.');$('calcNote').textContent=notes.join(' ');
+ let notes=[];if(x.reset)notes.push('La secuencia se reinicia al registrar este resultado porque el importe automático superó el tope.');if(x.blocked)notes.push('El importe supera el tope.');if(insufficient)notes.push('Saldo registrado insuficiente para este importe.');else if(!locked&&reserved(state)+x.stake>state.bank)notes.push('Atención: con esta operación, las apuestas pendientes superarían el saldo registrado. Verifica los fondos reales.');if(x.win<x.goal)notes.push('Si ganas, solo se descontarán '+money(x.win)+'; quedan '+money(x.goal-x.win)+' pendientes de este objetivo.');if(locked)notes.push('Cuota e importe guardados. Puedes introducir la ganancia neta real al cerrar.');if(realNet!==null)notes.push(Number.isNaN(realNet)?'Introduce una ganancia neta real válida.':'Ganancia neta manual: '+money(realNet)+'.');$('calcNote').textContent=notes.join(' ');
  $('lockSingle').disabled=!!locked||blocked;for(let k of ['win','loss','push'])$(k).disabled=blocked||(k==='win'&&Number.isNaN(realNet));
 }
 function renderUse(){
  const free=$('freeList'),busy=$('busyList');free.replaceChildren();busy.replaceChildren();let used=0;
  for(let i=0;i<FORMULA_COUNT;i++){const b=document.createElement('button'),occupied=inUse(state,i);b.type='button';b.className='use-chip'+(occupied?' busy':'')+(i===state.selected?' chosen':'');b.textContent=fmtID(i);b.setAttribute('aria-label','Fórmula '+fmtID(i)+' '+(occupied?'en uso':'disponible'));b.setAttribute('aria-pressed',i===state.selected);b.onclick=()=>choose(i);(occupied?busy:free).append(b);if(occupied)used++;const option=$('selected').children[i];if(option)option.textContent='Fórmula '+fmtID(i)+(occupied?' · En uso':' · Disponible');}
  $('freeTitle').textContent='Disponibles · '+(FORMULA_COUNT-used);$('busyTitle').textContent='En uso · '+used;
- $('useSummary').textContent=(FORMULA_COUNT-used)+' disponibles · '+used+' en uso';$('useFunds').textContent='Saldo reservado: '+money(reserved(state))+' · Disponible: '+money(available(state));
+ $('useSummary').textContent=(FORMULA_COUNT-used)+' disponibles · '+used+' en uso';const exposure=reserved(state),after=state.bank-exposure;$('useFunds').textContent='Saldo registrado sin retención: '+money(state.bank)+' · Importe de apuestas en uso: '+money(exposure)+' · Saldo si todas pierden: '+money(after)+(after<0?' · Atención: los importes pendientes superan el saldo registrado.':'')+' · Verifica siempre tus fondos reales.';
  if(!busy.children.length)busy.textContent='Ninguna fórmula en uso.';if(!free.children.length)free.textContent='Todas las fórmulas están en uso.';
 }
 function nextFree(i){for(let j=1;j<=FORMULA_COUNT;j++){const k=(i+j)%FORMULA_COUNT;if(!inUse(state,k))return k}return i}
@@ -247,7 +248,7 @@ function record(result){
  const i=state.selected,locked=singlePending(state,i),q=locked?locked.q:Number($('odds').value),manual=manualAmount(),realNet=result==='win'?netAmount():null;
  if(!validOdds(q)||(!locked&&($('actualStake').validity.badInput||Number.isNaN(manual)))||Number.isNaN(realNet)||pending(state,i))return;
  const x=locked?{...locked,goal:locked.reset?base(fresh()):base(state.f[i]),blocked:false}:quote(state.f[i],q,state.cap,i,manual);
- if(x.blocked||(!locked&&available(state)<x.stake)||(locked&&state.bank<x.stake))return;
+ if(x.blocked||(!locked&&available(state)<x.stake))return;
  checkpoint();state.odds=q;const h=applyQuote(state,i,x,result,realNet);
  if(!h){undoStack.pop();return}if(locked)delete state.singlePending[i];
  state.history.push({...h,n:state.history.length+1,i,q,result,balance:state.bank});state.manualStake=null;state.manualNet=null;if(state.advance)state.selected=nextFree(i);
@@ -258,7 +259,7 @@ $('cancelSingle').onclick=()=>{const i=state.selected;if(singlePending(state,i)&
 function lockSoccer(){
  const i=state.selected;if(inUse(state,i))return;
  const {x}=currentSoccer();if(!x||x.total>state.cap||x.total>available(state))return;
- checkpoint();setSoccerDraft();state.soccerPending??={};state.soccerPending[i]=clone(x);render();message('F'+fmtID(i)+': cuotas e importes guardados. Total reservado '+money(x.total)+'.');
+ checkpoint();setSoccerDraft();state.soccerPending??={};state.soccerPending[i]=clone(x);render();message('F'+fmtID(i)+': cuotas e importes guardados. Total pendiente '+money(x.total)+'.');
 }
 function recordSoccer(result){
  const i=state.selected;if(!pending(state,i))return;
@@ -272,7 +273,7 @@ function recordSoccer(result){
 $('mode').onchange=e=>{if(inUse(state,state.selected))return;state.mode=e.target.value;render();message('')};
 for(const id of ['drawOdds','dogOdds','drawActual','dogActual'])$(id).oninput=()=>{setSoccerDraft();renderSoccerCalc()};
 $('lockSoccer').onclick=lockSoccer;
-$('cancelSoccer').onclick=()=>{const i=state.selected;if(pending(state,i)&&confirm('¿Quitar esta reserva? Hazlo solo si no realizaste las apuestas.')){checkpoint();delete state.soccerPending[i];render();message('Reserva retirada.')}};
+$('cancelSoccer').onclick=()=>{const i=state.selected;if(pending(state,i)&&confirm('¿Quitar el registro pendiente? Hazlo solo si no realizaste las apuestas.')){checkpoint();delete state.soccerPending[i];render();message('Registro pendiente retirado.')}};
 for(const [id,outcome] of [['wonDraw','draw'],['wonDog','dog'],['wonFav','fav'],['voidSoccer','void']])$(id).onclick=()=>recordSoccer(outcome);
 for(let i=0;i<FORMULA_COUNT;i++){let o=document.createElement('option');o.value=i;o.textContent='Fórmula '+fmtID(i);$('selected').append(o)}
 $('selected').onchange=e=>choose(Number(e.target.value));$('odds').oninput=()=>{let q=Number($('odds').value);if(validOdds(q)){state.odds=q;persist()}renderCalc()};$('actualStake').oninput=()=>{let m=manualAmount();state.manualStake=Number.isSafeInteger(m)?m:null;persist();renderCalc()};$('actualNet').oninput=()=>{const v=netAmount();state.manualNet=Number.isSafeInteger(v)?v:null;persist();renderCalc()};$('advance').onchange=e=>{state.advance=e.target.checked;persist()};for(let k of ['win','loss','push'])$(k).onclick=()=>record(k);
@@ -297,8 +298,8 @@ function prepareWinCorrection(s,stack,n,net){
  const f=clone(before.f[h.i]),goal=base(f);
  if(h.goal!==undefined&&h.goal!==goal)return error('El objetivo anterior no coincide. Exporta el respaldo para revisarlo.');
  const delta=net-h.net,bank=s.bank+delta;
- if(!Number.isSafeInteger(bank)||bank<reserved(s))return error('La corrección dejaría un saldo insuficiente para los importes reservados.');
- if(s.history.slice(pos).some(v=>!Number.isSafeInteger(v.balance+delta)||v.balance+delta<0))return error('La corrección produciría un saldo histórico inválido.');
+ if(!Number.isSafeInteger(bank))return error('La corrección produciría un saldo inválido.');
+ if(s.history.slice(pos).some(v=>!Number.isSafeInteger(v.balance+delta)))return error('La corrección produciría un saldo histórico inválido.');
  const reset=update(f,{stake:h.stake,win:net,reset:false},'win'),partial=net<goal;
  const next=clone(s);
  next.f[h.i]=f;next.bank=bank;
