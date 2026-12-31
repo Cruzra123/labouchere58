@@ -7,10 +7,10 @@
 </style></head><body><main>
 <header><h1>Labouchere Fibonacci 79</h1><p>32 fórmulas · 30 deportivas y 2 cripto · Sin redistribución · Ganancia parcial · Mín. 1 superior · Neto real · Control en uso sin retención</p><div class="summary"><div class="metric"><label>Saldo compartido</label><strong id="balance">$1,035.00</strong></div><div class="metric"><label>Ganancia neta</label><strong id="profit">$0.00</strong></div><div class="metric"><label>Resultados</label><strong id="count">0</strong></div></div><div class="summary" style="margin-top:8px"><div class="metric"><label>Reinicios totales</label><strong id="resetTotal">0</strong></div><div class="metric"><label>Reinicios por tope</label><strong id="resetCapTotal">0</strong></div><div class="metric"><label>Tope real vigente</label><strong id="currentCap">$79.00</strong></div></div><div class="summary" style="margin-top:8px" aria-label="Promedio de importes arriesgados"><div class="metric"><label id="avgAllLabel">Promedio general</label><strong id="avgAll">—</strong></div><div class="metric"><label id="avgSettledLabel">Promedio registradas</label><strong id="avgSettled">—</strong></div><div class="metric"><label id="avgPendingLabel">Promedio en uso</label><strong id="avgPending">—</strong></div></div></header>
 <p id="fundAlert" class="notice funds-note" role="status" aria-live="polite" hidden></p><section class="panel" aria-label="Control de fórmulas"><h2>Control de fórmulas</h2><p id="useSummary" class="tiny" aria-live="polite"></p><h3 id="freeTitle">Disponibles</h3><div class="use-list" id="freeList"></div><h3 id="busyTitle">En uso</h3><div class="use-list" id="busyList"></div><h3>Bitcoin y Ethereum · fórmulas independientes</h3><div class="crypto-list" id="cryptoList"></div><p class="tiny muted">Selecciona Bitcoin (F31) o Ethereum (F32). Usan el porcentaje de Odds del contrato (Up/Down) y el mismo saldo compartido. Sin conexión a un mercado ni ejecución de operaciones.</p><p id="useFunds" class="tiny muted"></p></section>
-<div id="storageAlert" class="notice" hidden>El navegador no permite guardar automáticamente. Exporta el respaldo antes de cerrar.</div>
+<section class="panel" style="padding:10px 13px" aria-label="Estado del guardado"><p id="storageStatus" class="tiny" role="status" aria-live="polite">Comprobando el almacenamiento local…</p><div id="storageAlert" class="notice alert-hit" hidden><p id="storageProblem"></p><div class="actions"><button id="backupNow" class="primary">Guardar respaldo actual</button><button id="showStoredRaw" class="ghost">Mostrar copia local anterior</button><button id="reloadStorage" class="ghost">Volver a cargar</button></div></div></section>
 <div class="grid"><section class="panel"><h2>Registro automático</h2><div class="fields"><label>Fórmula<select id="selected"></select></label><label>Modo<select id="mode"><option value="single">Individual</option><option value="soccer">Fútbol · empate + no favorito</option></select></label></div><label id="singleOddsLabel" style="margin-top:10px">Cuota americana<input id="odds" type="text" value="-110" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="oddsHelp" placeholder="-110 o +126"><span id="oddsHelp" class="tiny muted">Introduce la cuota; el cálculo se actualiza solo. Puedes escribir +126 o -110.</span></label><div id="cryptoOddsBox" hidden style="margin-top:10px"><label>Odds del contrato (%)<input id="cryptoPrice" type="number" min="0.01" max="99.99" step="0.01" inputmode="decimal" value="50"></label><p class="tiny muted">Introduce el porcentaje de la opción elegida (Up o Down). Pago teórico = importe / (Odds ÷ 100), antes de costes y redondeos.</p></div>
-<div class="focus-sequence"><h3 id="focusTitle">Fórmula 01 · Números actuales</h3><div class="sequence" id="focusSequence"><span class="num active">1</span><span class="num">1</span><span class="num">1</span><span class="num">1</span><span class="num">2</span><span class="num">2</span><span class="num">3</span><span class="num">3</span><span class="num">5</span><span class="num">4</span><span class="num">1</span><span class="num">1</span><span class="num">1</span><span class="num">1</span><span class="num">2</span><span class="num">2</span><span class="num">3</span><span class="num">3</span><span class="num">5</span><span class="num">7</span><span class="num">1</span><span class="num">1</span><span class="num">1</span><span class="num">1</span><span class="num">2</span><span class="num">2</span><span class="num">3</span><span class="num">3</span><span class="num">5</span><span class="num last">11</span></div><p id="focusEquation" class="tiny"><strong>1 + 11 = $12.00</strong></p></div><div id="calc" class="output"><div class="triplet"><div><small>Base de fórmula</small><strong id="goal">$12.00</strong></div><div><small id="stakeLabel">Importe a apostar</small><strong id="stake">$14.01</strong></div><div><small>Si ganas (neto)</small><strong id="winValue" class="gain">$12.74</strong></div></div><div class="auto-totals"><div><small>Si pierdes</small><strong id="lossValue" class="negative">—</strong></div><div><small>Pago total si ganas</small><strong id="totalPayout">—</strong></div></div><details id="singleManual" class="auto-manual"><summary>Ajustar importes reales (opcional)</summary><label style="margin-top:12px">Importe real ($), opcional<input id="actualStake" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Automático"></label><label style="margin-top:12px">Ganancia neta real ($), opcional · solo Ganada<input id="actualNet" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Calculada según cuota"></label><p class="tiny muted">Si conoces el beneficio neto real (sin incluir la apuesta devuelta), introdúcelo aquí. Este valor reemplaza la ganancia calculada.</p><p class="tiny muted">Normalmente no tienes que llenar estos campos. Los centavos identifican la fórmula (.01 a .32) y se conserva el redondeo original.</p><div id="cryptoPayoutBox" hidden><label>Pago total mostrado o recibido ($), opcional<input id="cryptoPayout" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Ej. 1.04 o 13.00"></label><p class="tiny muted">Debe corresponder al importe arriesgado. Beneficio = pago menos importe. La ganancia neta real, si se introduce, tiene prioridad. La plataforma puede aplicar costes o redondeos.</p></div></details><p id="calcNote" class="warning"></p></div>
-<div id="singleBooking"><p id="singleUseStatus" class="use-status" role="status"></p><div class="actions"><button class="primary" id="lockSingle">Guardar apuesta · En uso</button><button class="ghost" id="cancelSingle" hidden>Liberar sin resultado</button></div><p id="singleFlow" class="tiny muted">Si el partido sigue pendiente, guarda la cuota y el importe para no tener que volver a introducirlos. Si ya terminó, puedes registrar directamente el resultado.</p></div><div class="actions" id="singleActions"><button class="primary" id="win">Ganada</button><button class="loss" id="loss">Perdida</button><button id="push" class="ghost">Anulada</button></div>
+<div class="focus-sequence"><h3 id="focusTitle">Fórmula 01 · Números actuales</h3><div class="sequence" id="focusSequence"><span class="num active">1</span><span class="num">1</span><span class="num">1</span><span class="num">1</span><span class="num">2</span><span class="num">2</span><span class="num">3</span><span class="num">3</span><span class="num">5</span><span class="num">4</span><span class="num">1</span><span class="num">1</span><span class="num">1</span><span class="num">1</span><span class="num">2</span><span class="num">2</span><span class="num">3</span><span class="num">3</span><span class="num">5</span><span class="num">7</span><span class="num">1</span><span class="num">1</span><span class="num">1</span><span class="num">1</span><span class="num">2</span><span class="num">2</span><span class="num">3</span><span class="num">3</span><span class="num">5</span><span class="num last">11</span></div><p id="focusEquation" class="tiny"><strong>1 + 11 = $12.00</strong></p></div><div id="calc" class="output"><div class="triplet"><div><small>Base de fórmula</small><strong id="goal">$12.00</strong></div><div><small id="stakeLabel">Importe a apostar</small><strong id="stake">$14.01</strong></div><div><small>Si ganas (neto)</small><strong id="winValue" class="gain">$12.74</strong></div></div><div class="auto-totals"><div><small>Si pierdes</small><strong id="lossValue" class="negative">—</strong></div><div><small>Pago total si ganas</small><strong id="totalPayout">—</strong></div></div><details id="singleManual" class="auto-manual"><summary>Importes reales · guardados por fórmula</summary><label style="margin-top:12px">Importe real ($), opcional<input id="actualStake" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Automático"></label><label style="margin-top:12px">Ganancia neta real ($), opcional · solo Ganada<input id="actualNet" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Calculada según cuota"></label><p class="tiny muted">Si conoces el beneficio neto real (sin incluir la apuesta devuelta), introdúcelo aquí. Este valor reemplaza la ganancia calculada.</p><p class="tiny muted">Los importes escritos se guardan como borrador de esta fórmula aunque cambies de fórmula o cierres la página. Pulsa Guardar apuesta para confirmar que ya está en uso. Los centavos identifican la fórmula (.01 a .32).</p><div class="actions"><button type="button" id="clearSingleDraft" class="ghost">Borrar borrador de importes</button></div><div id="cryptoPayoutBox" hidden><label>Pago total mostrado o recibido ($), opcional<input id="cryptoPayout" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Ej. 1.04 o 13.00"></label><p class="tiny muted">Debe corresponder al importe arriesgado. Beneficio = pago menos importe. La ganancia neta real, si se introduce, tiene prioridad. La plataforma puede aplicar costes o redondeos.</p></div></details><p id="calcNote" class="warning"></p></div>
+<div id="singleBooking"><p id="singleUseStatus" class="use-status" role="status"></p><div class="actions"><button class="primary" id="lockSingle">Guardar apuesta · En uso</button><button class="ghost" id="cancelSingle" hidden>Liberar sin resultado</button></div><p id="singleFlow" class="tiny muted">Los importes se guardan por fórmula. Confirma la apuesta en uso si está pendiente.</p></div><div class="actions" id="singleActions"><button class="primary" id="win">Ganada</button><button class="loss" id="loss">Perdida</button><button id="push" class="ghost">Anulada</button></div>
 <div id="soccer" hidden class="output">
 <h3>Empate + no favorito</h3><p class="tiny muted">Objetivo neto según la secuencia. Las dos cantidades automáticas terminan en los centavos de la fórmula. Se busca el menor total que cumple el objetivo en ambos resultados.</p>
 <div class="soccer-grid">
@@ -64,10 +64,23 @@ const money=c=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).
 function freshForSeries(series){const a=series===58?ORIGINAL_58:series===79?ORIGINAL_79:ORIGINAL;return {a:a.slice(),n:1,series:series===58||series===79?series:SERIES_NEW}}
 function fresh(){return freshForSeries(SERIES_NEW)}
 function seriesLabel(series){return series===58?'58 (anterior)':series===79?'79 (anterior)':'79 nueva'}
-function create(initial=103500,cap=7900){return {version:1,sequenceVersion:SERIES_NEW,initial,bank:initial,cap,selected:0,odds:-110,advance:true,f:Array.from({length:FORMULA_COUNT},fresh),history:[],balanceAdjustments:[],manualResets:[]}}
+function create(initial=103500,cap=7900){return {version:1,sequenceVersion:SERIES_NEW,initial,bank:initial,cap,selected:0,odds:-110,advance:true,f:Array.from({length:FORMULA_COUNT},fresh),history:[],balanceAdjustments:[],manualResets:[],singleDrafts:{},modeDrafts:{}}}
 function unchangedPrevious(f){const a=f.series===58?ORIGINAL_58:ORIGINAL_79;return f.n===1&&f.a.length===a.length&&f.a.every((v,i)=>v===a[i])}
 function activateReady79(s){s.f.forEach((f,i)=>{if((f.series===58||f.series===79)&&unchangedPrevious(f)&&!inUse(s,i))s.f[i]=fresh()});return s}
+function migrateDrafts(s){
+ if(!s.singleDrafts||typeof s.singleDrafts!=='object'||Array.isArray(s.singleDrafts))s.singleDrafts={};
+ if(!s.modeDrafts||typeof s.modeDrafts!=='object'||Array.isArray(s.modeDrafts))s.modeDrafts={};
+ const i=s.selected,old=s.singleDrafts[i]||{};
+ for(const [key,v] of [['stake',s.manualStake],['net',s.manualNet],['payout',s.manualPayout]])if(!Object.hasOwn(old,key)&&Number.isSafeInteger(v)&&v>=(key==='net'?0:1))old[key]=v;
+ if(Object.keys(old).length)s.singleDrafts[i]=old;
+ if(!s.modeDrafts[i])s.modeDrafts[i]=s.mode==='soccer'?'soccer':'single';
+ if(i<SPORTS_COUNT&&validOdds(s.odds)){s.singleOddsDrafts??={};if(!validOdds(s.singleOddsDrafts[i]))s.singleOddsDrafts[i]=s.singlePending?.[i]?.q??s.odds}
+ for(const [k,d] of Object.entries(s.soccerDrafts||{}))if(!s.modeDrafts[k]&&(d?.a!==''||d?.b!==''))s.modeDrafts[k]='soccer';
+ delete s.manualStake;delete s.manualNet;delete s.manualPayout;
+ return s;
+}
 function migrate79(s){
+ migrateDrafts(s);
  if(s.sequenceVersion===SERIES_NEW)return activateReady79(s);
  const oldSeries=s.sequenceVersion===79?79:58;
  s.sequenceVersion=SERIES_NEW;s.cap=7900;
@@ -80,6 +93,28 @@ function base(f){if(f.a.length===1)return f.a[0];return f.a[f.a.length-1]+f.a.sl
 function validOdds(q){return Number.isInteger(q)&&Math.abs(q)>=100&&Math.abs(q)<=10000}
 function readOdds(){const t=$('odds').value.trim();return /^[+-]?\d+$/.test(t)&&validOdds(Number(t))?Number(t):NaN}
 function savedOdds(i){const q=state.singleOddsDrafts?.[i];return validOdds(q)?q:state.odds}
+function draftFor(i){return state.singleDrafts?.[i]||{}}
+function draftAmount(i){const d=draftFor(i);return Number.isSafeInteger(d.stake)&&d.stake>0?d.stake:null}
+function draftHasAmounts(i){const d=draftFor(i);return Object.values(d).some(Number.isSafeInteger)}
+function setDraftField(i,k,v){
+ if(Number.isNaN(v))return;
+ state.singleDrafts??={};state.singleDrafts[i]??={};state.singleDrafts[i][k]=v;
+ if(!isCrypto(i)&&!singlePending(state,i)&&validOdds(readOdds()))rememberOdds(i,readOdds());
+}
+function clearDraft(i){if(state.singleDrafts)delete state.singleDrafts[i]}
+function setModeFor(i,m){state.mode=m;state.modeDrafts??={};state.modeDrafts[i]=m}
+function selectMode(i){state.mode=isCrypto(i)||singlePending(state,i)?'single':pending(state,i)?'soccer':state.modeDrafts?.[i]==='soccer'?'soccer':'single'}
+function draftLabel(i){
+ const p=pending(state,i),x=singlePending(state,i);
+ if(p)return 'En uso · '+money(p.total)+' (fútbol)';
+ if(x)return 'En uso · '+money(x.stake);
+ if(state.modeDrafts?.[i]==='soccer'){
+  const d=state.soccerDrafts?.[i];if(d&&(d.a!==''||d.b!=='')){const a=Number(d.a),b=Number(d.b);if(Number.isFinite(a)&&Number.isFinite(b)&&a+b>0)return 'Borrador · '+money(Math.round((a+b)*100))}
+ }
+ const v=draftAmount(i);if(v!==null)return 'Borrador · '+money(v);
+ if(draftHasAmounts(i))return 'Borrador de importes';
+ return 'Disponible';
+}
 function rememberOdds(i,q){if(!validOdds(q))return;state.odds=q;state.singleOddsDrafts??={};state.singleOddsDrafts[i]=q}
 function validPrice(p){return Number.isSafeInteger(p)&&p>0&&p<10000}
 function cryptoStakes(g,p,i,manual=null){const raw=p>5000?Math.ceil(g*p/(10000-p)):g;const stake=manual??(Math.max(0,Math.ceil((raw-(i+1))/100))*100+i+1);return {goal:g,stake,win:Math.round(stake*(10000-p)/p),price:p}}
@@ -300,25 +335,101 @@ let net=result==='win'?(actualNet??x.win):-x.stake,partial=result==='win'&&net<x
 function apply(s,i,q,result,manual=null,actualNet=null){return applyQuote(s,i,quote(s.f[i],q,s.cap,i,manual),result,actualNet)}
 function validate(s){return s&&s.version===1&&Number.isSafeInteger(s.initial)&&s.initial>0&&Number.isSafeInteger(s.bank)&&Number.isSafeInteger(s.cap)&&s.cap>0&&Array.isArray(s.f)&&([LEGACY_COUNT,SPORTS_COUNT,FORMULA_COUNT].includes(s.f.length))&&s.f.every(f=>Array.isArray(f.a)&&f.a.length>=1&&f.a.every(v=>Number.isSafeInteger(v)&&v>0)&&Number.isInteger(f.n)&&f.n>=0)&&Array.isArray(s.history)&&Number.isInteger(s.selected)&&s.selected>=0&&s.selected<s.f.length&&validOdds(s.odds)&&validPending(s)&&validSettingsEvents(s)}
 function expand(s){if(!validate(s))throw Error('Registro inválido');while(s.f.length<FORMULA_COUNT)s.f.push(fresh());for(const f of s.f)f.n=Math.max(1,f.n);return s}
-let state=create(), undoStack=[];
-// Se conserva la clave anterior intacta para proteger el respaldo si un iPhone aún abre una versión antigua.
-try{let v=localStorage.getItem(KEY)??localStorage.getItem(OLD79_KEY)??localStorage.getItem(COIN_KEY)??localStorage.getItem(SPORTS_KEY)??localStorage.getItem(PREVIOUS_KEY)??localStorage.getItem(LEGACY_KEY);if(v){let data=JSON.parse(v);if(validate(data.state||data)){const saved=data.state||data;if(saved.sequenceVersion!==SERIES_NEW){try{if(!localStorage.getItem(PRE79_KEY))localStorage.setItem(PRE79_KEY,v)}catch(e){console.warn('No se pudo guardar un respaldo local previo a Fibonacci 79.')}}state=migrate79(expand(saved));undoStack=Array.isArray(data.undo)?data.undo.slice(-20).filter(validate).map(expand):[]}}}catch(e){$('storageAlert').hidden=false}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({state,undo:undoStack.slice(-20)}));$('storageAlert').hidden=true}catch(e){$('storageAlert').hidden=false}}
+let state=create(),undoStack=[];
+let lastPrimaryRaw=null,lastMirrorRaw=null,originalStoredRaw=null,storageReady=false,storageBlocked=false,storageConflict=false,localReadable=true,mirrorDB=null,mirrorQueue=Promise.resolve(),lastSaveAt=0;
+const STORAGE_DB='labFibonacci79-local-backup',STORE='records';
+function storageWarning(t){$('storageProblem').textContent=t;$('storageAlert').hidden=false;$('storageStatus').textContent='ATENCIÓN: cambios no confirmados en almacenamiento.';$('storageStatus').className='tiny negative'}
+function storageSaved(channel,at,undoCount){
+ $('storageAlert').hidden=true;$('storageStatus').className='tiny gain';
+ $('storageStatus').textContent='Guardado en este dispositivo · '+channel+' · '+new Date(at).toLocaleTimeString('es-US')+(undoCount<undoStack.length?' · '+undoCount+' copias de deshacer guardadas.':'');
+}
+function storageWaiting(){$('storageStatus').className='tiny warning';$('storageStatus').textContent='Guardando en almacenamiento alternativo… espera antes de cerrar.';$('storageAlert').hidden=true}
+function openMirror(){
+ return new Promise(resolve=>{
+  if(typeof indexedDB==='undefined'){resolve(null);return}
+  let request,done=false;const finish=db=>{if(done){db?.close();return}done=true;resolve(db)};
+  const timer=setTimeout(()=>finish(null),2000);
+  try{request=indexedDB.open(STORAGE_DB,1);request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE)};request.onsuccess=()=>{clearTimeout(timer);finish(request.result)};request.onerror=request.onblocked=()=>{clearTimeout(timer);finish(null)}}catch(e){clearTimeout(timer);finish(null)}
+ });
+}
+function readMirror(db){
+ return new Promise((resolve,reject)=>{try{const req=db.transaction(STORE,'readonly').objectStore(STORE).get(KEY);req.onsuccess=()=>resolve(typeof req.result==='string'?req.result:null);req.onerror=()=>reject(req.error)}catch(e){reject(e)}});
+}
+function parseStored(raw){
+ if(!raw)return null;const data=JSON.parse(raw),s=data.state||data;if(!validate(s))throw Error('El registro guardado no pasó la validación');
+ return {raw,data,state:s,savedAt:Number.isSafeInteger(data.savedAt)?data.savedAt:0};
+}
+async function initializeStorage(){
+ let localRaw=null,localCandidate=null,mirrorCandidate=null,invalidLocal=false,invalidMirror=false;
+ try{lastPrimaryRaw=localStorage.getItem(KEY);localRaw=lastPrimaryRaw??localStorage.getItem(OLD79_KEY)??localStorage.getItem(COIN_KEY)??localStorage.getItem(SPORTS_KEY)??localStorage.getItem(PREVIOUS_KEY)??localStorage.getItem(LEGACY_KEY)}catch(e){localReadable=false}
+ originalStoredRaw=localRaw;
+ if(localRaw)try{localCandidate=parseStored(localRaw)}catch(e){invalidLocal=true}
+ mirrorDB=await openMirror();
+ if(mirrorDB)try{lastMirrorRaw=await readMirror(mirrorDB);if(lastMirrorRaw)mirrorCandidate=parseStored(lastMirrorRaw)}catch(e){invalidMirror=!!lastMirrorRaw;mirrorDB.close();mirrorDB=null}
+ const winner=mirrorCandidate&&(!localCandidate||mirrorCandidate.savedAt>localCandidate.savedAt)?mirrorCandidate:localCandidate;
+ if(winner){
+  const saved=winner.state;
+  if(saved.sequenceVersion!==SERIES_NEW&&localReadable)try{if(!localStorage.getItem(PRE79_KEY))localStorage.setItem(PRE79_KEY,winner.raw)}catch(e){}
+  state=migrate79(expand(saved));undoStack=Array.isArray(winner.data.undo)?winner.data.undo.slice(-20).filter(validate).map(expand):[];
+  lastSaveAt=winner.savedAt;
+ }
+ storageReady=true;
+ if(invalidLocal||invalidMirror||(!localReadable&&!winner)){storageBlocked=true;storageWarning('El registro anterior no se pudo validar. No se reemplazará automáticamente. Muestra el registro local o importa un respaldo válido antes de continuar.')}
+}
+function queueMirror(raw,at,undoCount,localOK){
+ if(!mirrorDB){if(!localOK)storageWarning('El navegador no pudo guardar el registro. No cierres: descarga o comparte un respaldo JSON.');return}
+ if(!localOK)storageWaiting();
+ mirrorQueue=mirrorQueue.catch(()=>{}).then(()=>new Promise((resolve,reject)=>{
+  let tx;try{tx=mirrorDB.transaction(STORE,'readwrite');const st=tx.objectStore(STORE),get=st.get(KEY);get.onsuccess=()=>{
+   const existing=typeof get.result==='string'?get.result:null;
+   if(existing!==lastMirrorRaw){storageConflict=true;tx.abort();return}
+   st.put(raw,KEY);
+  };tx.oncomplete=()=>{lastMirrorRaw=raw;resolve()};tx.onerror=tx.onabort=()=>reject(tx.error||Error('Conflicto de almacenamiento'))}catch(e){reject(e)}
+ })).then(()=>{if(!localOK&&!storageConflict&&at===lastSaveAt)storageSaved('copia alternativa',at,undoCount)}).catch(()=>{
+  if(storageConflict)storageWarning('Hay otro registro más reciente en otra pestaña. No se sobrescribirá. Exporta los cambios de esta pestaña y vuelve a cargar.');
+  else if(!localOK&&at===lastSaveAt)storageWarning('No se pudo guardar ni en el almacenamiento normal ni en el alternativo. No cierres: descarga o comparte un respaldo JSON.');
+ });
+}
+function persist(){
+ if(!storageReady)return false;
+ if(storageBlocked){storageWarning('Un registro anterior no se pudo validar. No se sobrescribirá. Exporta o importa un respaldo válido.');return false}
+ if(storageConflict){storageWarning('Otra pestaña modificó el registro. Exporta los cambios de esta pestaña y vuelve a cargar.');return false}
+ if(!validate(state)){storageWarning('El estado actual no pasó la validación. La copia anterior permanece intacta. Exporta el respaldo para revisarlo.');return false}
+ const at=Math.max(Date.now(),lastSaveAt+1);lastSaveAt=at;
+ const make=n=>JSON.stringify({state,undo:n?undoStack.slice(-n):[],savedAt:at});
+ // Se limita el tamaño de las copias de deshacer, nunca el historial ni los pendientes.
+ let n=undoStack.length,raw=make(n);
+ while(n>0&&raw.length>1200000){n=Math.floor(n/2);raw=make(n)}
+ let ok=false;
+ if(localReadable){
+  try{const current=localStorage.getItem(KEY);if(current!==lastPrimaryRaw){storageConflict=true;storageWarning('Otra pestaña modificó el registro. No se sobrescribirá. Exporta los cambios y vuelve a cargar.');return false}
+   for(;;){try{localStorage.setItem(KEY,raw);if(localStorage.getItem(KEY)!==raw)throw Error('No se pudo verificar el guardado');lastPrimaryRaw=raw;ok=true;break}catch(e){if(n===0)break;n=Math.floor(n/2);raw=make(n)}}
+  }catch(e){localReadable=false}
+ }
+ if(ok)storageSaved('guardado local',at,n);
+ queueMirror(raw,at,n,ok);
+ return ok;
+}
+function canReplaceStored(){
+ if(storageConflict){storageWarning('Vuelve a cargar antes de importar o comenzar otra sesión.');return false}
+ if(localReadable)try{if(localStorage.getItem(KEY)!==lastPrimaryRaw){storageConflict=true;storageWarning('Otra pestaña modificó el registro. Vuelve a cargar antes de reemplazarlo.');return false}}catch(e){localReadable=false}
+ return true;
+}
 function checkpoint(){undoStack.push(clone(state));if(undoStack.length>20)undoStack.shift()}
 function message(s){$('message').textContent=s}
 const fmtID=i=>String(i+1).padStart(2,'0'),isCrypto=i=>i>=SPORTS_COUNT&&i<FORMULA_COUNT,formulaName=i=>i===30?'Bitcoin · F31':i===31?'Ethereum · F32':'Fórmula '+fmtID(i),shortName=i=>isCrypto(i)?formulaName(i):'F'+fmtID(i);
 function showSeq(id,f,active){let el=$(id);el.replaceChildren();f.a.forEach((v,i)=>{let b=document.createElement('span');b.className='num'+(active&&i===f.a.length-1?' last':active&&i<Math.min(f.n,f.a.length-1)?' active':'');b.textContent=(v/100).toFixed(v%100===0?0:2);el.append(b)})}
-function manualAmount(){let v=$('actualStake').value;if(v==='')return null;let c=Math.round(Number(v)*100);return Number.isSafeInteger(c)&&c>0?c:NaN}
+function manualAmount(){const el=$('actualStake');if(el.validity.badInput)return NaN;let v=el.value;if(v==='')return null;let c=Math.round(Number(v)*100);return Number.isSafeInteger(c)&&c>0?c:NaN}
 function netAmount(id='actualNet'){const el=$(id);if(el.validity.badInput)return NaN;if(el.value==='')return null;const v=Math.round(Number(el.value)*100);return Number.isSafeInteger(v)&&v>=0?v:NaN}
 function soccerDraft(i){return state.soccerDrafts?.[i]||{qa:290,qb:390,a:'',b:''}}
-function setSoccerDraft(){if(pending(state,state.selected))return;state.soccerDrafts??={};state.soccerDrafts[state.selected]={qa:$('drawOdds').value,qb:$('dogOdds').value,a:$('drawActual').value,b:$('dogActual').value};persist()}
+function setSoccerDraft(){if(pending(state,state.selected))return;state.soccerDrafts??={};state.soccerDrafts[state.selected]={qa:$('drawOdds').value,qb:$('dogOdds').value,a:$('drawActual').value,b:$('dogActual').value};state.modeDrafts??={};state.modeDrafts[state.selected]='soccer';persist()}
 function renderSoccerInputs(){
  const i=state.selected,x=pending(state,i),d=soccerDraft(i);
  $('mode').value=state.mode==='soccer'?'soccer':'single';
  $('drawOdds').value=x?x.qa:d.qa;$('dogOdds').value=x?x.qb:d.qb;
  $('drawActual').value=x?(x.a/100).toFixed(2):d.a;$('dogActual').value=x?(x.b/100).toFixed(2):d.b;
  for(const id of ['drawOdds','dogOdds','drawActual','dogActual'])$(id).disabled=!!x;
- $('soccerManual').hidden=!!x;
+ $('soccerManual').hidden=!!x;if(!x&&(d.a!==''||d.b!==''))$('soccerManual').open=true;
 }
 function actualSoccer(id){const el=$(id);if(el.validity.badInput)return NaN;if(el.value==='')return null;const c=Math.round(Number(el.value)*100);return Number.isSafeInteger(c)&&c>0?c:NaN}
 function currentSoccer(){
@@ -363,9 +474,9 @@ function renderCalc(){
  for(const id of ['calc','singleActions','singleBooking'])$(id).hidden=soccer;
  $('soccer').hidden=!soccer;if(soccer){renderSoccerCalc();return}
  $('lockSingle').hidden=!!locked;$('cancelSingle').hidden=!locked;$('lockSingle').disabled=true;
- $('stakeLabel').textContent=locked?'Importe guardado':'Importe a apostar';$('singleFlow').textContent=locked?'Cuota e importe guardados. Solo marca Ganada, Perdida o Anulada para calcular el resultado y liberar la fórmula.':'Si todavía está pendiente, guarda la apuesta para no tener que repetir la cuota. Si ya terminó, marca el resultado directamente.';
+ $('stakeLabel').textContent=locked?'Importe confirmado':draftAmount(i)!==null?'Importe real (borrador)':'Importe calculado';$('singleFlow').textContent=locked?'Cuota e importe confirmados. Solo marca el resultado al finalizar.':'El importe real escrito queda como borrador de esta fórmula. Pulsa Guardar apuesta si ya la realizaste.';$('clearSingleDraft').disabled=!!locked||!draftHasAmounts(i);
  $('singleUseStatus').className='use-status'+(locked?' busy':'');
- $('singleUseStatus').textContent=locked?'En uso · '+shortName(i)+' · '+(coin?formatPrice(locked.price):(locked.q>0?'+':'')+locked.q)+' · '+money(locked.stake):'Disponible · '+shortName(i);
+ $('singleUseStatus').textContent=locked?'En uso · '+shortName(i)+' · '+(coin?formatPrice(locked.price):(locked.q>0?'+':'')+locked.q)+' · '+money(locked.stake):draftLabel(i)+' · '+shortName(i);
  const c=currentSingle();
  if(!c){$('goal').textContent=$('stake').textContent=$('winValue').textContent=$('lossValue').textContent=$('totalPayout').textContent='—';$('calcNote').textContent=coin?'Introduce un porcentaje entre 0.01 y 99.99 y un importe válido.':'Introduce una cuota americana válida (por ejemplo -110 o +126).';for(let k of ['win','loss','push'])$(k).disabled=true;return}
  const {x,realNet,payoutBad}=c,win=realNet!==null&&!Number.isNaN(realNet)?realNet:x.win;
@@ -385,10 +496,10 @@ function renderUse(){
   const b=document.createElement('button'),occupied=inUse(state,i),coin=isCrypto(i);b.type='button';b.className=(coin?'crypto-line':'use-chip')+(occupied?' busy':'')+(i===state.selected?' chosen':'');
   b.setAttribute('aria-label',formulaName(i)+' '+(occupied?'en uso':'disponible'));b.setAttribute('aria-pressed',i===state.selected);b.onclick=()=>choose(i);
   if(coin){const body=document.createElement('span'),title=document.createElement('strong'),status=document.createElement('small'),amount=document.createElement('span'),caption=document.createElement('small');
-   title.className='crypto-title';title.textContent=formulaName(i);status.className='crypto-status';status.textContent=occupied?'En uso · '+money(singlePending(state,i)?.stake??pending(state,i)?.total??0):'Disponible';
+   title.className='crypto-title';title.textContent=formulaName(i);status.className='crypto-status';status.textContent=draftLabel(i);
    body.append(title,status);amount.className='crypto-base';amount.textContent=money(base(state.f[i]));caption.textContent='Base de fórmula';amount.append(caption);b.append(body,amount);crypto.append(b);
-  }else{b.textContent=fmtID(i);(occupied?busy:free).append(b);if(occupied)sportUsed++}
-  if(occupied)used++;const option=$('selected').children[i];if(option)option.textContent=formulaName(i)+(occupied?' · En uso':' · Disponible');
+  }else{const status=draftLabel(i);b.textContent=fmtID(i)+(status==='Disponible'?'':' · '+status);(occupied?busy:free).append(b);if(occupied)sportUsed++}
+  if(occupied)used++;const option=$('selected').children[i];if(option)option.textContent=formulaName(i)+' · '+draftLabel(i);
  }
  $('freeTitle').textContent='Deportes disponibles · '+(SPORTS_COUNT-sportUsed);$('busyTitle').textContent='Deportes en uso · '+sportUsed;
  $('useSummary').textContent=(FORMULA_COUNT-used)+' disponibles · '+used+' en uso · '+FORMULA_COUNT+' fórmulas';const exposure=reserved(state),after=state.bank-exposure;$('useFunds').textContent='Saldo registrado sin retención: '+money(state.bank)+' · Importe de apuestas en uso: '+money(exposure)+' · Saldo si todas pierden: '+money(after)+(after<0?' · Atención: los importes pendientes superan el saldo registrado.':'')+' · Verifica siempre tus fondos reales.';
@@ -419,50 +530,58 @@ function renderHistoryOverview(resetRows){
 function render(){
  const resets=resetStats(state);
  activateReady79(state);const legacyRemaining=state.f.filter(f=>f.series!==SERIES_NEW).length;$('sequenceMigration').textContent=legacyRemaining?legacyRemaining+' de '+state.f.length+' fórmulas conservan sus ciclos anteriores. Al finalizar o reiniciarse pasan a Fibonacci 79 nueva; las apuestas pendientes no se cambian.':'Todas las fórmulas utilizan Fibonacci 79 nueva. El tope configurado es '+money(state.cap)+'.';
-const locked=singlePending(state,state.selected),soccerLocked=pending(state,state.selected),crypto=isCrypto(state.selected);if(locked||crypto)state.mode='single';else if(soccerLocked)state.mode='soccer';$('mode').disabled=!!(locked||soccerLocked||crypto);$('advance').disabled=crypto;$('odds').disabled=!!locked;$('actualStake').disabled=!!locked;
-$('balance').textContent=money(state.bank);$('profit').textContent=money(settledNet(state));$('count').textContent=state.history.length.toLocaleString('en-US');$('selected').value=state.selected;$('odds').value=locked?.q??savedOdds(state.selected);$('cryptoPrice').value=(locked?.price??savedPrice(state.selected))/100;$('cryptoPrice').disabled=!!locked;$('cryptoPayout').value=Number.isSafeInteger(state.manualPayout)?(state.manualPayout/100).toFixed(2):Number.isSafeInteger(locked?.payout)?(locked.payout/100).toFixed(2):'';$('advance').checked=state.advance;$('actualStake').value=locked?(locked.stake/100).toFixed(2):Number.isSafeInteger(state.manualStake)&&state.manualStake>0?(state.manualStake/100).toFixed(2):'';$('actualNet').value=Number.isSafeInteger(state.manualNet)&&state.manualNet>=0?(state.manualNet/100).toFixed(2):'';$('initial').value=state.initial/100;$('cap').value=state.cap/100;$('balanceInput').value=(state.bank/100).toFixed(2);$('balanceAdjustmentInfo').textContent='Capital inicial: '+money(state.initial)+' · Ajustes netos: '+money(balanceAdjustmentTotal(state));$('currentCap').textContent=money(state.cap);$('manualResetInfo').textContent=formulaName(state.selected)+' · '+resets.rows[state.selected].total+' reinicios ('+resets.rows[state.selected].cap+' por tope)';$('resetFormula').disabled=inUse(state,state.selected);$('undo').disabled=!undoStack.length;
-const list=$('formulas');list.replaceChildren();state.f.forEach((f,i)=>{let b=document.createElement('button');b.className='formula'+(i===state.selected?' selected':'')+(inUse(state,i)?' busy':'');b.type='button';b.setAttribute('aria-pressed',i===state.selected);let top=document.createElement('div');top.className='formula-top';let small=document.createElement('small');small.textContent=formulaName(i);if(isCrypto(i))b.classList.add('crypto');let strong=document.createElement('strong');strong.textContent=money(base(f));top.append(small,strong);let numbers=document.createElement('span');numbers.className='sequence';f.a.forEach((v,j)=>{let chip=document.createElement('span');chip.className='num'+(j===f.a.length-1?' last':j<Math.min(f.n,f.a.length-1)?' active':'');chip.textContent=(v/100).toFixed(v%100===0?0:2);numbers.append(chip)});let sub=document.createElement('small');sub.textContent=f.a.length+' núm. · '+Math.min(f.n,Math.max(0,f.a.length-1))+' superiores activos · Ciclo '+seriesLabel(f.series)+' · Reinicios: '+resets.rows[i].total+' · Por tope: '+resets.rows[i].cap;if(inUse(state,i)){sub.className='pending';sub.textContent+=' · En uso'+(pending(state,i)?' (fútbol)':'')}else{sub.textContent+=' · Disponible'}b.append(top,numbers,sub);b.addEventListener('click',()=>choose(i));list.append(b)});
+const locked=singlePending(state,state.selected),soccerLocked=pending(state,state.selected),crypto=isCrypto(state.selected),d=draftFor(state.selected);if(!crypto&&!validOdds(state.singleOddsDrafts?.[state.selected]))rememberOdds(state.selected,locked?.q??state.odds);if(locked||crypto)state.mode='single';else if(soccerLocked)state.mode='soccer';$('mode').disabled=!!(locked||soccerLocked||crypto);$('advance').disabled=crypto;$('odds').disabled=!!locked;$('actualStake').disabled=!!locked;
+$('balance').textContent=money(state.bank);$('profit').textContent=money(settledNet(state));$('count').textContent=state.history.length.toLocaleString('en-US');$('selected').value=state.selected;$('odds').value=locked?.q??savedOdds(state.selected);$('cryptoPrice').value=(locked?.price??savedPrice(state.selected))/100;$('cryptoPrice').disabled=!!locked;$('cryptoPayout').value=Number.isSafeInteger(d.payout)?(d.payout/100).toFixed(2):!Object.hasOwn(d,'payout')&&Number.isSafeInteger(locked?.payout)?(locked.payout/100).toFixed(2):'';$('advance').checked=state.advance;$('actualStake').value=locked?(locked.stake/100).toFixed(2):Number.isSafeInteger(d.stake)&&d.stake>0?(d.stake/100).toFixed(2):'';$('actualNet').value=Number.isSafeInteger(d.net)&&d.net>=0?(d.net/100).toFixed(2):'';if(draftHasAmounts(state.selected)||Number.isSafeInteger(locked?.payout))$('singleManual').open=true;$('initial').value=state.initial/100;$('cap').value=state.cap/100;$('balanceInput').value=(state.bank/100).toFixed(2);$('balanceAdjustmentInfo').textContent='Capital inicial: '+money(state.initial)+' · Ajustes netos: '+money(balanceAdjustmentTotal(state));$('currentCap').textContent=money(state.cap);$('manualResetInfo').textContent=formulaName(state.selected)+' · '+resets.rows[state.selected].total+' reinicios ('+resets.rows[state.selected].cap+' por tope)';$('resetFormula').disabled=inUse(state,state.selected);$('undo').disabled=!undoStack.length;
+const list=$('formulas');list.replaceChildren();state.f.forEach((f,i)=>{let b=document.createElement('button');b.className='formula'+(i===state.selected?' selected':'')+(inUse(state,i)?' busy':'');b.type='button';b.setAttribute('aria-pressed',i===state.selected);let top=document.createElement('div');top.className='formula-top';let small=document.createElement('small');small.textContent=formulaName(i);if(isCrypto(i))b.classList.add('crypto');let strong=document.createElement('strong');strong.textContent=money(base(f));top.append(small,strong);let numbers=document.createElement('span');numbers.className='sequence';f.a.forEach((v,j)=>{let chip=document.createElement('span');chip.className='num'+(j===f.a.length-1?' last':j<Math.min(f.n,f.a.length-1)?' active':'');chip.textContent=(v/100).toFixed(v%100===0?0:2);numbers.append(chip)});let sub=document.createElement('small');sub.textContent=f.a.length+' núm. · '+Math.min(f.n,Math.max(0,f.a.length-1))+' superiores activos · Ciclo '+seriesLabel(f.series)+' · Reinicios: '+resets.rows[i].total+' · Por tope: '+resets.rows[i].cap;if(inUse(state,i)){sub.className='pending';sub.textContent+=' · '+draftLabel(i)}else{sub.textContent+=' · '+draftLabel(i)}b.append(top,numbers,sub);b.addEventListener('click',()=>choose(i));list.append(b)});
 $('activeTitle').textContent=formulaName(state.selected)+' · Secuencia activa';showSeq('currentSequence',state.f[state.selected],true);let focus=state.f[state.selected];$('focusTitle').textContent=formulaName(state.selected)+' · Ciclo '+seriesLabel(focus.series)+' · Números actuales';showSeq('focusSequence',focus,true);let terms=focus.a.length===1?focus.a:focus.a.slice(0,Math.min(focus.n,focus.a.length-1)).concat(focus.a[focus.a.length-1]);$('focusEquation').textContent=terms.map(v=>(v/100).toFixed(v%100===0?0:2)).join(' + ')+' = '+money(base(focus));$('activeInfo').textContent='Los números verdes son los utilizados en el cálculo actual. Las pérdidas reales se añaden al final. Las ganancias completas cancelan los números activos; las parciales descuentan el beneficio real del último número primero y conservan el saldo pendiente. Si hay más de un número, siempre se activa como mínimo el primer superior.';
 renderWagerStats();renderUse();renderResetStats(resets);renderHistoryOverview(resets.rows);renderPerformance();renderFunds();$('history').replaceChildren();for(let h of state.history.slice(-50).sort((a,b)=>b.i-a.i||b.n-a.n)){let tr=document.createElement('tr');[h.n,isCrypto(h.i)?formulaName(h.i):fmtID(h.i),h.kind==='soccer'?('E +'+h.q+' / NF +'+h.q2+' · '+({draw:'Empate',dog:'No favorito',fav:'Favorito',void:'Nula'}[h.result]||'')):validPrice(h.price)?formatPrice(h.price):(h.q>0?'+':'')+h.q,h.kind==='soccer'?(money(h.stake)+' (E '+money(h.drawStake)+' / NF '+money(h.dogStake)+')'):money(h.stake),(h.net>0?'+':'')+money(h.net),money(h.balance),historyResetText(h)].forEach((v,j)=>{let td=document.createElement('td');td.textContent=v;if(j===4){td.className=h.net>0?'gain':h.net<0?'negative':'';if(h.partial){const p=document.createElement('small');p.style.display='block';p.textContent='Pendiente: '+money(h.remaining);td.append(p)}if(h.netOverride){const p=document.createElement('small');p.style.display='block';p.textContent='Neto real manual';td.append(p)}}tr.append(td)});$('history').append(tr)}$('historyInfo').textContent=state.history.length?'Últimos '+Math.min(50,state.history.length)+' de '+state.history.length+' resultados, agrupados por fórmula del 32 al 01. Dentro de cada fórmula, lo más reciente primero. El # conserva el orden original de registro.':'Aún no hay resultados.';
-renderSoccerInputs();renderCalc();persist();
+renderSoccerInputs();renderCalc();return persist();
 }
-function choose(i){if(i!==state.selected){state.manualStake=null;state.manualNet=null;state.manualPayout=null;$('singleManual').open=false;}state.selected=i;if(isCrypto(i)||singlePending(state,i))state.mode='single';else if(pending(state,i))state.mode='soccer';render();message('')}
+function choose(i){if(i!==state.selected)$('singleManual').open=false;state.selected=i;if(!isCrypto(i)&&!validOdds(state.singleOddsDrafts?.[i]))rememberOdds(i,state.odds);selectMode(i);render();message('')}
 function lockSingle(){
  const i=state.selected,c=currentSingle();if(inUse(state,i)||!c||c.payoutBad)return;
  const {x,coin,p,q,payout}=c;if(x.blocked||available(state)<x.stake)return;
- checkpoint();state.singlePending??={};state.singlePending[i]={...(coin?{price:p,...(payout!==null?{payout}:{})}:{q}),goal:x.goal,stake:x.stake,win:x.win,reset:x.reset,resetSeries:x.resetSeries};state.manualStake=null;state.manualNet=null;state.manualPayout=null;render();message(shortName(i)+' en uso. '+(coin?'Porcentaje':'Cuota')+' e importe guardados.');
+ checkpoint();state.singlePending??={};state.singlePending[i]={...(coin?{price:p,...(payout!==null?{payout}:{})}:{q}),goal:x.goal,stake:x.stake,win:x.win,reset:x.reset,resetSeries:x.resetSeries};if(!coin)rememberOdds(i,q);render();message(shortName(i)+' en uso. '+(coin?'Porcentaje':'Cuota')+' e importe registrados; revisa el estado del guardado arriba.');
 }
 function record(result){
  const i=state.selected,locked=singlePending(state,i),c=currentSingle();if(!c||pending(state,i)||(result==='win'&&(Number.isNaN(c.realNet)||c.payoutBad)))return;
  const {x,coin,p,q}=c,realNet=result==='win'?c.realNet:null;if(x.blocked||(!locked&&available(state)<x.stake))return;
  checkpoint();if(!coin)rememberOdds(i,q);else{state.cryptoPrices??={};state.cryptoPrices[i]=p}
  const h=applyQuote(state,i,x,result,realNet);if(!h){undoStack.pop();return}if(locked)delete state.singlePending[i];
- state.history.push({...h,n:state.history.length+1,i,...(coin?{price:p}:{q}),result,balance:state.bank});state.manualStake=null;state.manualNet=null;state.manualPayout=null;if(state.advance)state.selected=nextFree(i);$('singleManual').open=false;
+ state.history.push({...h,n:state.history.length+1,i,...(coin?{price:p}:{q}),result,balance:state.bank});clearDraft(i);if(state.advance)state.selected=nextFree(i);selectMode(state.selected);$('singleManual').open=false;
  render();message(shortName(i)+': '+(h.partial?'ganada parcial':result==='win'?'ganada':result==='loss'?'perdida':'nula')+' · '+money(h.net)+(h.partial?' · pendiente '+money(h.remaining):'')+(h.reset?' · secuencia reiniciada':'')+' · Disponible');
 }
 $('lockSingle').onclick=lockSingle;
-$('cancelSingle').onclick=()=>{const i=state.selected;if(singlePending(state,i)&&confirm('¿Liberar la fórmula sin registrar un resultado? Hazlo solo si no existe una apuesta pendiente.')){checkpoint();delete state.singlePending[i];state.manualStake=null;state.manualNet=null;state.manualPayout=null;render();message('F'+fmtID(i)+' disponible.')}};
+$('cancelSingle').onclick=()=>{const i=state.selected;if(singlePending(state,i)&&confirm('¿Liberar la fórmula sin registrar un resultado? Hazlo solo si no existe una apuesta pendiente.')){checkpoint();delete state.singlePending[i];render();message('F'+fmtID(i)+' disponible.')}};
 function lockSoccer(){
  const i=state.selected;if(inUse(state,i)||isCrypto(i))return;
  const {x}=currentSoccer();if(!x||x.total>state.cap||x.total>available(state))return;
- checkpoint();setSoccerDraft();state.soccerPending??={};state.soccerPending[i]=clone(x);render();message('F'+fmtID(i)+': cuotas e importes guardados. Total pendiente '+money(x.total)+'.');
+ checkpoint();setSoccerDraft();state.soccerPending??={};state.soccerPending[i]=clone(x);render();message('F'+fmtID(i)+': cuotas e importes registrados. Total pendiente '+money(x.total)+'. Revisa el estado del guardado.');
 }
 function recordSoccer(result){
  const i=state.selected;if(!pending(state,i))return;
  checkpoint();const h=settleSoccer(state,i,result);if(!h){undoStack.pop();message('No se pudo registrar el resultado.');return}
  state.history.push({...h,n:state.history.length+1,i,balance:state.bank});
  if(state.soccerDrafts)delete state.soccerDrafts[i];
- state.manualStake=null;state.manualNet=null;state.manualPayout=null;
- if(state.advance)state.selected=nextFree(i);
+ clearDraft(i);
+ if(state.advance)state.selected=nextFree(i);selectMode(state.selected);
  render();message('F'+fmtID(i)+': resultado neto '+money(h.net)+(h.partial?' · pendiente '+money(h.remaining):'')+(h.reset?' · secuencia reiniciada':''));
 }
-$('mode').onchange=e=>{if(inUse(state,state.selected)||isCrypto(state.selected))return;state.mode=e.target.value;render();message('')};
-for(const id of ['drawOdds','dogOdds','drawActual','dogActual'])$(id).oninput=()=>{setSoccerDraft();renderSoccerCalc()};
+$('mode').onchange=e=>{if(inUse(state,state.selected)||isCrypto(state.selected))return;setModeFor(state.selected,e.target.value);render();message('')};
+for(const id of ['drawOdds','dogOdds','drawActual','dogActual'])$(id).oninput=()=>{setSoccerDraft();renderUse();renderSoccerCalc()};
 $('lockSoccer').onclick=lockSoccer;
 $('cancelSoccer').onclick=()=>{const i=state.selected;if(pending(state,i)&&confirm('¿Quitar el registro pendiente? Hazlo solo si no realizaste las apuestas.')){checkpoint();delete state.soccerPending[i];render();message('Registro pendiente retirado.')}};
 for(const [id,outcome] of [['wonDraw','draw'],['wonDog','dog'],['wonFav','fav'],['voidSoccer','void']])$(id).onclick=()=>recordSoccer(outcome);
 for(let i=0;i<FORMULA_COUNT;i++){let o=document.createElement('option');o.value=i;o.textContent=formulaName(i);$('selected').append(o)}
-$('selected').onchange=e=>choose(Number(e.target.value));$('odds').oninput=()=>{const q=readOdds();if(validOdds(q)&&!inUse(state,state.selected)){rememberOdds(state.selected,q);persist()}renderCalc()};$('cryptoPrice').oninput=()=>{const p=readPrice();if(validPrice(p)&&isCrypto(state.selected)&&!inUse(state,state.selected)){state.cryptoPrices??={};state.cryptoPrices[state.selected]=p;state.manualPayout=null;$('cryptoPayout').value='';persist()}renderCalc()};$('cryptoPayout').oninput=()=>{const p=readPayout();state.manualPayout=Number.isSafeInteger(p)?p:null;persist();renderCalc()};$('actualStake').oninput=()=>{let m=manualAmount();state.manualStake=Number.isSafeInteger(m)?m:null;if(isCrypto(state.selected)){state.manualPayout=null;$('cryptoPayout').value=''}persist();renderCalc()};$('actualNet').oninput=()=>{const v=netAmount();state.manualNet=Number.isSafeInteger(v)?v:null;persist();renderCalc()};$('advance').onchange=e=>{state.advance=e.target.checked;persist()};for(let k of ['win','loss','push'])$(k).onclick=()=>record(k);
+$('selected').onchange=e=>choose(Number(e.target.value));
+function updateDraftViews(){persist();renderUse();renderCalc()}
+$('odds').oninput=()=>{const q=readOdds();if(validOdds(q)&&!inUse(state,state.selected)){rememberOdds(state.selected,q);persist()}renderCalc()};
+$('cryptoPrice').oninput=()=>{const p=readPrice();if(validPrice(p)&&isCrypto(state.selected)&&!inUse(state,state.selected)){state.cryptoPrices??={};state.cryptoPrices[state.selected]=p;setDraftField(state.selected,'payout',null);$('cryptoPayout').value='';}updateDraftViews()};
+$('cryptoPayout').oninput=()=>{setDraftField(state.selected,'payout',readPayout());updateDraftViews()};
+$('actualStake').oninput=()=>{const m=manualAmount();setDraftField(state.selected,'stake',m);if(isCrypto(state.selected)&&!Number.isNaN(m)){setDraftField(state.selected,'payout',null);$('cryptoPayout').value=''}updateDraftViews()};
+$('actualNet').oninput=()=>{setDraftField(state.selected,'net',netAmount());updateDraftViews()};
+$('clearSingleDraft').onclick=()=>{if(inUse(state,state.selected))return;checkpoint();clearDraft(state.selected);render();message('Borrador de esta fórmula borrado.')};
+$('advance').onchange=e=>{state.advance=e.target.checked;persist()};for(let k of ['win','loss','push'])$(k).onclick=()=>record(k);
 $('saveFunds').onclick=()=>{const reserve=parseFundInput('reserveInput'),book=parseFundInput('bookInput'),limit=parseFundInput('lossLimitInput',true);if([reserve,book,limit].some(Number.isNaN)){$('fundMessage').textContent='Introduce cantidades no negativas y un límite positivo, o deja el campo vacío.';return}checkpoint();state.fundNotes={reserve,book,limit,updated:new Date().toISOString()};render();$('fundMessage').textContent='Anotaciones guardadas. No se ha cambiado el saldo ni retenido fondos.';};
 window.addEventListener('resize',()=>drawCapital(performanceStats(state)));
 $('undo').onclick=()=>{if(undoStack.length){state=migrate79(undoStack.pop());render();message('Último cambio deshecho.')}};
@@ -477,15 +596,15 @@ function applyBalanceSetting(next){
 }
 $('saveBalance').onclick=()=>{const n=parseFundInput('balanceInput');applyBalanceSetting(n===null?NaN:n)};
 $('resetBalance').onclick=()=>applyBalanceSetting(state.initial);
-$('resetFormula').onclick=()=>{const i=state.selected;if(inUse(state,i))return;if(!confirm('¿Reiniciar solo '+formulaName(i)+'? Su secuencia vuelve al inicio. El saldo y los resultados no cambian.'))return;checkpoint();if(!resetIndividual(state,i)){undoStack.pop();return}state.manualStake=null;state.manualNet=null;state.manualPayout=null;render();configMessage(formulaName(i)+' reiniciada manualmente.');};
+$('resetFormula').onclick=()=>{const i=state.selected;if(inUse(state,i))return;if(!confirm('¿Reiniciar solo '+formulaName(i)+'? Su secuencia vuelve al inicio. El saldo y los resultados no cambian.'))return;checkpoint();if(!resetIndividual(state,i)){undoStack.pop();return}clearDraft(i);render();configMessage(formulaName(i)+' reiniciada manualmente.');};
 $('saveCap').onclick=()=>{let cap=parseFundInput('cap',true);if(!Number.isSafeInteger(cap)||cap<=0){configMessage('Introduce un tope mayor que cero.');return}if(cap===state.cap){configMessage('El tope ya es '+money(cap)+'.');return}checkpoint();state.cap=cap;render();configMessage('Tope actualizado: '+money(cap)+'. Pendientes conservadas.')};
-$('newSession').onclick=()=>{if(state.f.some((_,i)=>inUse(state,i))){configMessage('Cierra o libera las operaciones pendientes antes de iniciar una nueva sesión.');return}let x=Math.round(Number($('initial').value)*100),c=Math.round(Number($('cap').value)*100);if(!Number.isSafeInteger(x)||x<=0||!Number.isSafeInteger(c)||c<=0){message('Capital y tope deben ser mayores que cero.');return}if(!confirm('¿Iniciar una sesión nueva? Se reemplazará el registro de trabajo actual.'))return;if(!captureRecovery())return;state=create(x,c);undoStack=[];render();message('Sesión nueva iniciada.')};
+$('newSession').onclick=()=>{if(state.f.some((_,i)=>inUse(state,i))){configMessage('Cierra o libera las operaciones pendientes antes de iniciar una nueva sesión.');return}let x=Math.round(Number($('initial').value)*100),c=Math.round(Number($('cap').value)*100);if(!Number.isSafeInteger(x)||x<=0||!Number.isSafeInteger(c)||c<=0){message('Capital y tope deben ser mayores que cero.');return}if(!confirm('¿Iniciar una sesión nueva? Se reemplazará el registro de trabajo actual.'))return;if(!canReplaceStored()||!captureRecovery())return;storageBlocked=false;state=create(x,c);undoStack=[];render();message('Sesión nueva iniciada.')};
 const RECOVERY_KEY=KEY+'-recovery';function readRecovery(){return localStorage.getItem(RECOVERY_KEY)??localStorage.getItem(OLD79_KEY+'-recovery')??localStorage.getItem(COIN_KEY+'-recovery')??localStorage.getItem(SPORTS_KEY+'-recovery')}
 function backupPayload(){return JSON.stringify({state,undo:undoStack.slice(-20)},null,2)}
 function backupName(){const now=new Date();return 'Labouchere79_'+now.toISOString().slice(0,10)+'_respaldo.json'}
 function backupStatus(v){$('backupStatus').textContent=v}
 function updateRecovery(){try{$('restoreRecovery').hidden=!readRecovery();$('showPre79').hidden=!localStorage.getItem(PRE79_KEY)}catch(e){$('restoreRecovery').hidden=true;$('showPre79').hidden=true}}
-function captureRecovery(){try{localStorage.setItem(RECOVERY_KEY,backupPayload());updateRecovery();return true}catch(e){return confirm('El navegador no pudo crear una copia local de recuperación. Cancela si necesitas exportar el respaldo primero. ¿Continuar sin esa copia?')}}
+function captureRecovery(){try{localStorage.setItem(RECOVERY_KEY,storageBlocked?(originalStoredRaw??lastMirrorRaw??backupPayload()):backupPayload());updateRecovery();return true}catch(e){return confirm('El navegador no pudo crear una copia local de recuperación. Cancela si necesitas exportar el respaldo primero. ¿Continuar sin esa copia?')}}
 function downloadBackup(){
  const url=URL.createObjectURL(new Blob([backupPayload()],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=backupName();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);backupStatus('Descarga solicitada. Comprueba que el archivo aparezca en Descargas o Archivos.');
 }
@@ -496,7 +615,7 @@ function parseBackup(raw){
  return {next:migrate79(expand(current)),stack:Array.isArray(data.undo)?data.undo.slice(-20).filter(validate).map(expand):[]};
 }
 function importBackup(raw,recovery=false){
- try{const parsed=parseBackup(raw);if(!confirm((recovery?'¿Recuperar el registro anterior?':'¿Reemplazar el registro actual con este respaldo?')+' Contiene '+parsed.next.history.length+' resultados.'))return false;if(!captureRecovery())return false;state=parsed.next;undoStack=parsed.stack;render();backupStatus(recovery?'Registro anterior recuperado.':'Respaldo importado. Se conservó una copia local del registro reemplazado si el navegador lo permitió.');message(recovery?'Registro recuperado.':'Respaldo importado.');return true}catch(err){backupStatus('No se pudo importar: '+err.message);return false}
+ try{const parsed=parseBackup(raw);if(!confirm((recovery?'¿Recuperar el registro anterior?':'¿Reemplazar el registro actual con este respaldo?')+' Contiene '+parsed.next.history.length+' resultados.'))return false;if(!canReplaceStored()||!captureRecovery())return false;storageBlocked=false;state=parsed.next;undoStack=parsed.stack;render();backupStatus(recovery?'Registro anterior recuperado.':'Respaldo importado. Se conservó una copia local del registro reemplazado si el navegador lo permitió.');message(recovery?'Registro recuperado.':'Respaldo importado.');return true}catch(err){backupStatus('No se pudo importar: '+err.message);return false}
 }
 $('export').onclick=downloadBackup;
 $('shareBackup').onclick=async()=>{
@@ -551,5 +670,15 @@ simCancel=false;$('run').disabled=true;$('stop').disabled=false;$('progress').hi
 try{for(let k=0;k<n&&!simCancel;k++){let s=create(initial,cap),rnd=rng((1234567+Math.imul(k+1,2654435761))>>>0),stopped=false;for(let j=0;j<t;j++){let isNeg=rnd()<.5,q=100+Math.floor(rnd()*((isNeg?neg:pos)-99)),prob=model==='fair'?(isNeg?q/(q+100):100/(q+100)):p,won=rnd()<prob;let h=apply(s,j%SPORTS_COUNT,isNeg?-q:q,won?'win':'loss');if(!h){stopped=true;break}}done++;failed+=stopped;prof+=s.bank>initial;total+=s.bank;$('progress').value=done;if(k%3===0){$('simResults').textContent='Sesiones: '+done+' / '+n;await new Promise(r=>setTimeout(r,0))}}
 $('simResults').replaceChildren();if(done){let rows=[['Sesiones realizadas',done],['Ganancia neta promedio',money(Math.round(total/done-initial))],['Saldo final promedio',money(Math.round(total/done))],['Fondos insuficientes',(100*failed/done).toFixed(2)+'%'],['Sesiones rentables',(100*prof/done).toFixed(2)+'%']];let tab=document.createElement('table');for(let [a,b]of rows){let tr=document.createElement('tr');for(let v of[a,b]){let td=document.createElement('td');td.textContent=v;tr.append(td)}tab.append(tr)}$('simResults').append(tab);let note=document.createElement('p');note.className='tiny muted';note.textContent=(simCancel?'Simulación detenida. ':'')+'Resultados hipotéticos; no representan ganancias garantizadas.';$('simResults').append(note)}}finally{$('run').disabled=false;$('stop').disabled=true}
 };
-showSeq('original',fresh(),false);render();if(Number.isSafeInteger(state.manualNet)||Number.isSafeInteger(state.manualPayout)||(!singlePending(state,state.selected)&&Number.isSafeInteger(state.manualStake)))$('singleManual').open=true;
+$('backupNow').onclick=()=>$('shareBackup').click();
+$('showStoredRaw').onclick=()=>{
+ let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+ raw=raw??originalStoredRaw??lastMirrorRaw;if(!raw){storageWarning('No se encontró una copia local para mostrar. Exporta el registro que tienes en pantalla.');return}
+ $('backupDetails').open=true;$('backupText').value=raw;$('backupText').scrollIntoView?.({block:'center'});backupStatus('Copia local anterior mostrada. Copia este texto antes de reemplazar el registro.');
+};
+$('reloadStorage').onclick=()=>{if(confirm('¿Volver a cargar? Si hay cambios sin guardar, exporta primero el respaldo.'))location.reload()};
+window.addEventListener('storage',e=>{if(storageReady&&e.key===KEY&&e.newValue!==lastPrimaryRaw){storageConflict=true;storageWarning('Otra pestaña modificó el registro. Exporta los cambios de esta pestaña y vuelve a cargar.')}});
+window.addEventListener('pagehide',()=>{if(storageReady&&!storageBlocked&&!storageConflict)persist()});
+const main=document.querySelector?.('main');if(main)main.inert=true;
+initializeStorage().then(()=>{showSeq('original',fresh(),false);render();updateRecovery()}).catch(()=>{storageReady=true;storageBlocked=true;storageWarning('No se pudo abrir el registro. No se sobrescribirá. Exporta o importa un respaldo.');}).finally(()=>{if(main)main.inert=false});
 </script></body></html>
