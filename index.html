@@ -147,6 +147,8 @@ header .metric strong{font-size:clamp(15px,1.65vw,20px);line-height:1.15;margin-
 }
 @media(min-width:1000px){.quick-formulas .quick-grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(max-width:480px){.quick-formulas .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.historical-pl th,.historical-pl td{font-variant-numeric:tabular-nums;padding:7px 5px;text-align:right}.historical-pl th:first-child,.historical-pl td:first-child{text-align:left}.historical-pl td small{display:block;color:var(--muted);font-size:11px}.historical-pl tfoot{font-weight:750;background:#edf5ef}.historical-pl th{font-size:11px}#historicalPL .triplet strong{font-size:clamp(13px,3.6vw,24px);overflow-wrap:anywhere}#historicalPL .triplet>div{min-width:0}
 </style></head><body><main>
 <header><h1>Labouchere Fibonacci 182</h1><p>42 fórmulas · 40 deportivas y 2 cripto · Sin redistribución · Ganancia parcial · Mín. 1 superior · Neto real · Control en uso sin retención</p><div class="summary"><div class="metric"><label>Saldo compartido</label><strong id="balance">$1,035.00</strong></div><div class="metric"><label>Ganancia neta</label><strong id="profit">$0.00</strong></div><div class="metric"><label>Resultados</label><strong id="count">0</strong></div></div><div class="summary" style="margin-top:8px"><div class="metric"><label>Reinicios totales</label><strong id="resetTotal">0</strong></div><div class="metric"><label>Reinicios por tope</label><strong id="resetCapTotal">0</strong></div><div class="metric"><label>Tope real vigente</label><strong id="currentCap">$117.00</strong></div></div><div class="summary" style="margin-top:8px" aria-label="Promedio de importes arriesgados"><div class="metric"><label id="avgAllLabel">Promedio general</label><strong id="avgAll">—</strong></div><div class="metric"><label id="avgSettledLabel">Promedio registradas</label><strong id="avgSettled">—</strong></div><div class="metric"><label id="avgPendingLabel">Promedio en uso</label><strong id="avgPending">—</strong></div></div></header>
 <p id="fundAlert" class="notice funds-note" role="status" aria-live="polite" hidden></p>
@@ -188,6 +190,10 @@ header .metric strong{font-size:clamp(15px,1.65vw,20px);line-height:1.15;margin-
 <div class="actions soccer-result" id="soccerResults-r" hidden><button class="primary" id="wonDraw-r">Empataron</button><button class="primary" id="wonDog-r">Ganó no favorito</button><button class="loss" id="wonFav-r">Ganó favorito</button><button class="ghost" id="voidSoccer-r">Ambas nulas</button></div>
 <p class="tiny muted">Solo registro manual. Si gana el favorito, se pierde el total de las dos apuestas.</p>
 </div><div class="compact-end"><label class="check" style="margin-top:12px"><input id="advance-r" type="checkbox" checked> Pasar a la siguiente fórmula deportiva</label><div class="actions"><button id="undo-r" class="ghost">Deshacer último (global)</button></div></div><p id="message-r" role="status" aria-live="polite" class="tiny"></p></section></div>
+<section class="panel" aria-label="Ganancias y pérdidas históricas" id="historicalPL"><h2>Ganancias y pérdidas históricas</h2>
+<div class="triplet output"><div><small>Ganancias</small><strong class="gain" id="historicalGain">—</strong><small id="historicalWins">—</small></div><div><small>Pérdidas</small><strong class="negative" id="historicalLoss">—</strong><small id="historicalLosses">—</small></div><div><small>Neto total</small><strong id="historicalNet">—</strong><small id="historicalFlat">—</small></div></div>
+<details style="margin-top:12px"><summary>Ver historial por fórmula · 42 fórmulas</summary><p class="tiny muted">Solo resultados cerrados del historial guardado, incluso de ciclos anteriores. En fútbol se cuenta el resultado neto de las dos apuestas como una operación. Las pendientes, ajustes de saldo y reinicios no se suman.</p>
+<div class="table-scroll"><table class="historical-pl"><thead><tr><th scope="col">Fórmula</th><th scope="col">Ganadas</th><th scope="col">Perdidas</th><th scope="col">Sin cambio</th><th scope="col">Neto</th></tr></thead><tbody id="historicalPLRows"></tbody><tfoot id="historicalPLTotal"></tfoot></table></div><p class="tiny muted" id="historicalPLNote"></p></details></section>
 <section class="panel compact-settings"><details class="settings-toggle"><summary>Configuración · Saldo, tope y reinicios</summary>
 <label>Saldo compartido registrado ($)<input id="balanceInput" type="number" min="0" step="0.01" inputmode="decimal" value="1035"></label>
 <div class="actions"><button id="saveBalance" class="primary">Guardar saldo</button><button id="resetBalance" class="ghost">Restablecer al capital inicial</button></div>
@@ -458,6 +464,36 @@ function drawCapital(p){
  ctx.strokeStyle='#15735d';ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath();for(let i=0;i<points.length;i++){if(i===0)ctx.moveTo(x(i),y(points[i]));else ctx.lineTo(x(i),y(points[i]))}ctx.stroke();
  ctx.fillStyle='#15735d';ctx.beginPath();ctx.arc(x(points.length-1),y(points.at(-1)),3.5,0,2*Math.PI);ctx.fill();
  ctx.fillStyle='#667971';ctx.textBaseline='bottom';ctx.textAlign='left';ctx.fillText('Inicio',l,h-3);if(points.length>1){ctx.textAlign='right';ctx.fillText((points.length-1).toLocaleString('en-US')+' operaciones',r,h-3)}
+}
+function historicalPL(s){
+ const make=()=>({gain:0,loss:0,wins:0,losses:0,flat:0,net:0});
+ const rows=Array.from({length:s.f.length},make),total=make();let unknown=0;
+ for(const h of s.history||[]){
+  if(!h||!Number.isInteger(h.i)||h.i<0||h.i>=rows.length||!Number.isSafeInteger(h.net)){unknown++;continue;}
+  for(const r of [rows[h.i],total]){
+   r.net+=h.net;
+   if(h.net>0){r.gain+=h.net;r.wins++}else if(h.net<0){r.loss-=h.net;r.losses++}else r.flat++;
+  }
+ }
+ return {rows,total,unknown};
+}
+function renderHistoricalPL(){
+ const p=historicalPL(state),t=p.total;
+ $('historicalGain').textContent=money(t.gain);$('historicalLoss').textContent=money(t.loss?-t.loss:0);
+ $('historicalNet').textContent=money(t.net);$('historicalNet').className=t.net>0?'gain':t.net<0?'negative':'';
+ $('historicalWins').textContent=t.wins+' ganadas';$('historicalLosses').textContent=t.losses+' perdidas';$('historicalFlat').textContent=t.flat+' sin cambio';
+ function row(label,r){
+  const tr=document.createElement('tr');
+  const values=[label,money(r.gain),money(r.loss?-r.loss:0),String(r.flat),money(r.net)];
+  values.forEach((v,j)=>{const td=document.createElement('td');td.textContent=v;
+   if(j===1||j===2){td.className=j===1?'gain':'negative';const count=document.createElement('small');const n=j===1?r.wins:r.losses;count.textContent=n+(n===1?' operación':' operaciones');td.append(count)}
+   if(j===4)td.className=r.net>0?'gain':r.net<0?'negative':'';
+   tr.append(td);
+  });return tr;
+ }
+ const body=$('historicalPLRows'),foot=$('historicalPLTotal');body.replaceChildren();foot.replaceChildren();
+ p.rows.forEach((r,i)=>body.append(row(shortName(i),r)));foot.append(row('Total',t));
+ $('historicalPLNote').textContent=p.unknown?p.unknown+' registros sin fórmula o neto válido no se pudieron atribuir.':'Resultados de todo el historial guardado; el reinicio de una fórmula no borra estas cifras.';
 }
 function renderPerformance(){
  const p=performanceStats(state);
@@ -745,7 +781,7 @@ registerGroup=groupFor(state.selected);groupSelected[registerGroup]=state.select
 $('balance').textContent=money(state.bank);$('profit').textContent=money(settledNet(state));$('count').textContent=state.history.length.toLocaleString('en-US');$('initial').value=state.initial/100;$('cap').value=state.cap/100;$('balanceInput').value=(state.bank/100).toFixed(2);$('balanceAdjustmentInfo').textContent='Capital inicial: '+money(state.initial)+' · Ajustes netos: '+money(balanceAdjustmentTotal(state));$('currentCap').textContent=money(state.cap);$('manualResetInfo').textContent=formulaName(state.selected)+' · '+resets.rows[state.selected].total+' reinicios ('+resets.rows[state.selected].cap+' por tope)';$('resetFormula').disabled=inUse(state,state.selected);
 const list=$('formulas');list.replaceChildren();state.f.forEach((f,i)=>{let b=document.createElement('button');b.className='formula'+(i===state.selected?' selected':'')+(inUse(state,i)?' busy':'');b.type='button';b.setAttribute('aria-pressed',i===state.selected);let top=document.createElement('div');top.className='formula-top';let small=document.createElement('small');small.textContent=formulaName(i);if(isCrypto(i))b.classList.add('crypto');let strong=document.createElement('strong');strong.textContent=money(base(f));top.append(small,strong);let numbers=document.createElement('span');numbers.className='sequence';f.a.forEach((v,j)=>{let chip=document.createElement('span');chip.className='num'+(j===f.a.length-1?' last':j<Math.min(f.n,f.a.length-1)?' active':'');chip.textContent=(v/100).toFixed(v%100===0?0:2);numbers.append(chip)});let sub=document.createElement('small');sub.textContent=f.a.length+' núm. · '+Math.min(f.n,Math.max(0,f.a.length-1))+' superiores activos · Ciclo '+seriesLabel(f.series,f.layoutVersion)+' · Reinicios: '+resets.rows[i].total+' · Por tope: '+resets.rows[i].cap;if(inUse(state,i)){sub.className='pending';sub.textContent+=' · '+draftLabel(i)}else{sub.textContent+=' · '+draftLabel(i)}b.append(top,numbers,sub);b.addEventListener('click',()=>choose(i));list.append(b)});
 $('activeTitle').textContent=formulaName(state.selected)+' · Secuencia activa';showSeq('currentSequence',state.f[state.selected],true);$('activeInfo').textContent='Los números verdes son los utilizados en el cálculo actual. Las pérdidas reales se añaden al final. Las ganancias completas cancelan los números activos; las parciales descuentan el beneficio real del último número primero y conservan el saldo pendiente. Si hay más de un número, siempre se activa como mínimo el primer superior.';
-renderWagerStats();renderUse();renderResetStats(resets);renderHistoryOverview(resets.rows);renderPerformance();renderFunds();$('history').replaceChildren();for(let h of state.history.slice(-50).sort((a,b)=>b.i-a.i||b.n-a.n)){let tr=document.createElement('tr');[h.n,isCrypto(h.i)?formulaName(h.i):fmtID(h.i),h.kind==='soccer'?('E +'+h.q+' / NF +'+h.q2+' · '+({draw:'Empate',dog:'No favorito',fav:'Favorito',void:'Nula'}[h.result]||'')):validPrice(h.price)?formatPrice(h.price):(h.q>0?'+':'')+h.q,h.kind==='soccer'?(money(h.stake)+' (E '+money(h.drawStake)+' / NF '+money(h.dogStake)+')'):money(h.stake),(h.net>0?'+':'')+money(h.net),money(h.balance),historyResetText(h)].forEach((v,j)=>{let td=document.createElement('td');td.textContent=v;if(j===4){td.className=h.net>0?'gain':h.net<0?'negative':'';if(h.partial){const p=document.createElement('small');p.style.display='block';p.textContent='Pendiente: '+money(h.remaining);td.append(p)}if(h.netOverride){const p=document.createElement('small');p.style.display='block';p.textContent='Neto real manual';td.append(p)}}tr.append(td)});$('history').append(tr)}$('historyInfo').textContent=state.history.length?'Últimos '+Math.min(50,state.history.length)+' de '+state.history.length+' resultados, agrupados por fórmula del 42 al 01. Dentro de cada fórmula, lo más reciente primero. El # conserva el orden original de registro.':'Aún no hay resultados.';
+renderWagerStats();renderUse();renderResetStats(resets);renderHistoryOverview(resets.rows);renderHistoricalPL();renderPerformance();renderFunds();$('history').replaceChildren();for(let h of state.history.slice(-50).sort((a,b)=>b.i-a.i||b.n-a.n)){let tr=document.createElement('tr');[h.n,isCrypto(h.i)?formulaName(h.i):fmtID(h.i),h.kind==='soccer'?('E +'+h.q+' / NF +'+h.q2+' · '+({draw:'Empate',dog:'No favorito',fav:'Favorito',void:'Nula'}[h.result]||'')):validPrice(h.price)?formatPrice(h.price):(h.q>0?'+':'')+h.q,h.kind==='soccer'?(money(h.stake)+' (E '+money(h.drawStake)+' / NF '+money(h.dogStake)+')'):money(h.stake),(h.net>0?'+':'')+money(h.net),money(h.balance),historyResetText(h)].forEach((v,j)=>{let td=document.createElement('td');td.textContent=v;if(j===4){td.className=h.net>0?'gain':h.net<0?'negative':'';if(h.partial){const p=document.createElement('small');p.style.display='block';p.textContent='Pendiente: '+money(h.remaining);td.append(p)}if(h.netOverride){const p=document.createElement('small');p.style.display='block';p.textContent='Neto real manual';td.append(p)}}tr.append(td)});$('history').append(tr)}$('historyInfo').textContent=state.history.length?'Últimos '+Math.min(50,state.history.length)+' de '+state.history.length+' resultados, agrupados por fórmula del 42 al 01. Dentro de cada fórmula, lo más reciente primero. El # conserva el orden original de registro.':'Aún no hay resultados.';
 renderBothRegisters();return persist();
 }
 function choose(i){if(!Number.isInteger(i)||i<0||i>=FORMULA_COUNT)return;registerGroup=groupFor(i);if(i!==groupSelected[registerGroup]){$('singleManual').open=false;$('soccerManual').open=false;}groupSelected[registerGroup]=i;state.selected=i;if(!isCrypto(i)&&!validOdds(state.singleOddsDrafts?.[i]))rememberOdds(i,state.odds);selectMode(i);render();message('')}
